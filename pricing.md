@@ -20,4 +20,4 @@ Konditionen: keine Setup-Gebühr, Abos monatlich kündbar, zwei Korrekturrunden 
 - Website in 5 Tagen: 1.990 € Festpreis – https://aiclicks.de/website-in-5-tagen.html
 - Automatisierung: ab 490 € Festpreis – https://aiclicks.de/automatisierung.html
 
-Kontakt: marc@aiclicks.de · +49 151 29810072 · https://calendly.com/marc-aiclicks/30min · https://aiclicks.de/#kontakt
+Kontakt: marc@aiclicks.de · +49 151 29810072 · https://calendly.com/aiclicks/30min · https://aiclicks.de/#kontakt
