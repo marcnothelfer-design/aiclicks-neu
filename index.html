@@ -30,7 +30,7 @@
 <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/media/spot-nova.jpg" as="image">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261206">
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <script type="application/ld+json">
 {
@@ -721,9 +721,22 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
         </div>
         <div class="field"><label for="ff-msg">Was sollen wir noch wissen?</label><textarea id="ff-msg" name="msg" rows="3" placeholder="Zielgruppe, Wünsche, Beispiele, die dir gefallen – ein, zwei Sätze reichen."></textarea></div>
         <label class="consent"><input type="checkbox" required id="ff-consent"><span>Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
-        <p class="fine" id="ff-err" hidden role="alert">Bitte fülle Name, E-Mail, Link und Werbebudget aus und bestätige den Datenschutz.</p>
-        <button class="btn lg" type="submit" id="ff-submit">Kostenloses Testvideo anfordern</button>
-        <div id="ff-ok" class="ff-ok" hidden><b>Danke – ist angekommen.</b><span>Marc meldet sich innerhalb von 24 Stunden mit zwei, drei Fragen zu deinem Produkt. Dein Testvideo bekommst du innerhalb von 48 Stunden danach. Wenn es schneller gehen soll: anrufen oder WhatsApp schreiben.</span></div>
+        <div class="call-optin" id="ff-call">
+          <span class="call-badge" aria-hidden="true">⭐ Empfohlen</span>
+          <label class="call-label"><input type="checkbox" id="ff-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ich will mein Testvideo persönlich abstimmen</b> – damit es exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</span></label>
+          <div class="field call-phone" id="ff-phone-wrap" hidden><label for="ff-phone">Deine Telefonnummer *</label><input id="ff-phone" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 151 …"></div>
+        </div>
+        <p class="fine" id="ff-err" hidden role="alert">Bitte fülle Name, E-Mail, Link und Werbebudget aus und bestätige den Datenschutz. Wenn du die Abstimmung per Anruf willst, gib bitte auch deine Telefonnummer an.</p>
+        <button class="btn lg" type="submit" id="ff-submit">Mein kostenloses Testvideo sichern</button>
+        <div id="ff-ok" class="ff-ok" hidden><b>Danke – ist angekommen.</b><span id="ff-ok-txt">Marc meldet sich innerhalb von 24 Stunden mit zwei, drei Fragen zu deinem Produkt. Dein Testvideo bekommst du innerhalb von 48 Stunden danach. Wenn es schneller gehen soll: anrufen oder WhatsApp schreiben.</span></div>
+        <div id="ff-ask" class="call-ask" hidden>
+          <p class="call-q">Sollen wir dich kurz anrufen, damit dein Video perfekt wird?</p>
+          <p class="call-ask-txt">Ja, ich will mein Testvideo persönlich abstimmen – damit es exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</p>
+          <div class="field"><label for="ff-phone2">Deine Telefonnummer</label><input id="ff-phone2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 151 …"></div>
+          <div class="call-ask-btns"><button class="btn lg" type="button" id="ff-yes">Ja, gerne</button><button class="call-no" type="button" id="ff-no">Nein danke</button></div>
+          <p class="fine" id="ff-ask-err" hidden role="alert">Bitte gib deine Telefonnummer ein.</p>
+        </div>
+        <div id="ff-ask-ok" class="ff-ok" hidden><b>Super, danke!</b><span>Wir rufen dich zur Abstimmung an – Termine bevorzugt ab 16 Uhr.</span></div>
         <p class="fine">Kostenlos &amp; unverbindlich · Antwort innerhalb von 24 Stunden · Du behältst das Video</p>
         <aside class="note ref-note"><b>Referenzkunden gesucht</b><p>Für die ersten fünf Kunden, die uns erlauben, Videos und Ergebnisse hier auf der Seite zu zeigen, gibt es <strong>20 % Rabatt</strong> auf das erste Paket. Einfach im Formular erwähnen.</p></aside>
       </form>
@@ -879,7 +892,18 @@ document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('clic
 document.querySelectorAll('a[href*="wa.me"]').forEach(a=>a.addEventListener('click',()=>{trackFB('Contact',{content_name:'WhatsApp Click'});}));
 document.querySelectorAll('a[href*="calendly"]').forEach(a=>a.addEventListener('click',()=>{trackConversion(CONV.form,100);trackFB('Contact',{content_name:'Calendly Click'});}));
 
-/* Lead-Formular: FormSubmit (AJAX), Fallback mailto */
+/* Lead-Formular: FormSubmit (AJAX) + Einwilligungs-Log (Google Sheet), Fallback mailto */
+const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09', CONSENT_V='v1-2026-12-06';
+const callBox=document.getElementById('ff-callok'), phoneWrap=document.getElementById('ff-phone-wrap'), phoneIn=document.getElementById('ff-phone');
+if(callBox){callBox.addEventListener('change',()=>{phoneWrap.hidden=!callBox.checked;phoneIn.required=callBox.checked;if(callBox.checked)phoneIn.focus();});}
+function getIP(){return Promise.race([fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>j.ip||''),new Promise(r=>setTimeout(()=>r(''),1500))]).catch(()=>'');}
+function firmaFromUrl(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}}
+function logLead(data){return getIP().then(ip=>{data.ip=ip;data.token=LEADLOG_TOKEN;data.version=CONSENT_V;
+  if(!LEADLOG_URL||LEADLOG_URL.indexOf('http')!==0)return;
+  const body=JSON.stringify(data);
+  if(navigator.sendBeacon&&navigator.sendBeacon(LEADLOG_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return;
+  return fetch(LEADLOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:true}).catch(()=>{});});}
+let lastLead=null;
 function sendLead(e){
   e.preventDefault();
   const f=e.target, g=n=>(f.querySelector('[name='+n+']')||{}).value||'';
@@ -889,17 +913,36 @@ function sendLead(e){
   const btn=document.getElementById('ff-submit'); btn.disabled=true; btn.textContent='Wird gesendet …';
   trackConversion(CONV.form,100);
   trackFB('Lead',{content_name:'Testvideo',value:100,currency:'EUR'});
+  const consentOK=!!(callBox&&callBox.checked);
+  lastLead={quelle:'Website – Testvideo-Formular (aiclicks.de)',firma:firmaFromUrl(g('url')),name:g('name'),telefon:consentOK?g('telefon'):'',email:g('email'),einwilligung:consentOK,
+    hinweis:consentOK?'Checkbox im Formular aktiv angehakt (nicht vorausgewählt)':'Ohne Anruf-Einwilligung abgeschickt',_honey:g('_honey')};
+  logLead(Object.assign({},lastLead));
   fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
     .then(r=>r.json()).then(j=>{
-      if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('.field,.consent,#ff-submit,.fine').forEach(el=>el.hidden=true);document.getElementById('ff-ok').hidden=false;}
+      if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('.field,.consent,.call-optin,#ff-submit,.fine').forEach(el=>el.hidden=true);document.getElementById('ff-ok').hidden=false;if(!lastLead.einwilligung){document.getElementById('ff-ask').hidden=false;document.querySelectorAll('#ff-ask .field').forEach(el=>el.hidden=false);}}
       else throw new Error('send failed');
     }).catch(()=>{
-      btn.disabled=false; btn.textContent='Kostenloses Testvideo anfordern';
+      btn.disabled=false; btn.textContent='Mein kostenloses Testvideo sichern';
       const body=encodeURIComponent('Name: '+g('name')+'\nE-Mail: '+g('email')+'\nLink: '+g('url')+'\nProdukt: '+g('produkt')+'\nWerbebudget: '+g('budget')+'\n\nNachricht:\n'+g('msg'));
       window.location.href='mailto:marc@aiclicks.de?subject='+encodeURIComponent('Testvideo-Anfrage über aiclicks.de – '+g('name'))+'&body='+body;
     });
   return false;
 }
+/* Danke-Seite: einmalige Nachfrage für alle ohne Anruf-Einwilligung */
+(function(){const yes=document.getElementById('ff-yes'),no=document.getElementById('ff-no');if(!yes)return;
+  function closeAsk(){document.getElementById('ff-ask').hidden=true;}
+  no.addEventListener('click',closeAsk);
+  yes.addEventListener('click',()=>{const p=document.getElementById('ff-phone2').value.trim(),err=document.getElementById('ff-ask-err');
+    if(p.replace(/\D/g,'').length<6){err.hidden=false;document.getElementById('ff-phone2').focus();return;}
+    err.hidden=true;yes.disabled=true;
+    const d=Object.assign({},lastLead||{},{telefon:p,einwilligung:true,quelle:'Website – Danke-Seite (aiclicks.de)',hinweis:'Nachträgliche Einwilligung über Danke-Seite (Button „Ja, gerne“), gleicher Wortlaut'});
+    logLead(d);
+    const fd=new FormData();fd.append('_subject','Anruf-Einwilligung nachträglich – '+(d.name||''));fd.append('_template','table');fd.append('_captcha','false');
+    fd.append('name',d.name||'');fd.append('email',d.email||'');fd.append('telefon',p);fd.append('anruf_einwilligung','ja ('+CONSENT_V+', Danke-Seite)');
+    fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fd}).catch(()=>{});
+    closeAsk();document.getElementById('ff-ask-ok').hidden=false;
+    trackFB('Contact',{content_name:'Anruf-Einwilligung Danke-Seite'});});
+})();
 </script>
 </body>
 </html>
