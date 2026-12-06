@@ -12,7 +12,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261206">
 <meta name="geo.region" content="DE-BW">
 <meta name="geo.placename" content="Friedrichshafen">
 <meta property="og:title" content="Wachstums-Rechner: Was ist mit deinem Werbebudget realistisch? | AIclicks">
@@ -117,9 +117,19 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
       <div class="field"><label for="mail">E-Mail *</label><input id="mail" name="email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="tel">Telefon (für den Analyse-Call) *</label><input id="tel" name="phone" type="tel" required autocomplete="tel"></div>
       <label class="consent"><input type="checkbox" required id="cf-consent"><span>Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
+      <div class="call-optin">
+        <span class="call-badge" aria-hidden="true">⭐ Empfohlen</span>
+        <label class="call-label"><input type="checkbox" id="cf-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ich will meine Analyse persönlich besprechen</b> – damit sie exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</span></label>
+      </div>
       <p class="fine" id="cf-err" hidden role="alert">Bitte Name, E-Mail und Telefon ausfüllen und den Datenschutz bestätigen.</p>
-      <button class="btn lg" type="submit" id="cf-submit">Kostenlose Wachstumsanalyse anfordern</button>
+      <button class="btn lg" type="submit" id="cf-submit">Meine kostenlose Analyse sichern</button>
       <div id="cf-ok" class="ff-ok" hidden><b>Danke, <span id="okname">–</span>.</b><span>Marc meldet sich innerhalb von 24 Stunden mit deinem persönlichen Wachstums-Report.</span></div>
+      <div id="cf-ask" class="call-ask" hidden>
+        <p class="call-q">Sollen wir dich kurz anrufen, damit deine Analyse perfekt wird?</p>
+        <p class="call-ask-txt">Ja, ich will meine Analyse persönlich besprechen – damit sie exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</p>
+        <div class="call-ask-btns"><button class="btn lg" type="button" id="cf-yes">Ja, gerne</button><button class="call-no" type="button" id="cf-no">Nein danke</button></div>
+      </div>
+      <div id="cf-ask-ok" class="ff-ok" hidden><b>Super, danke!</b><span>Wir rufen dich zur Besprechung an – Termine bevorzugt ab 16 Uhr.</span></div>
       <p class="fine">Kostenlos &amp; unverbindlich · Antwort in 24 Stunden · Kein Verkaufsgespräch, ein Fahrplan</p>
     </form>
   </div>
@@ -160,18 +170,38 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
     $('assump').textContent=assumpText;
     $('rechner-ctx').value="Branche: "+branche+" | Budget: "+budget+" € | Auftragswert: "+wert+" € | Abschlussquote: "+Math.round(closeInput*100)+" % | Schätzung: "+$('umsatz').textContent+" / Monat";
   }
+  /* Anruf-Einwilligung v1r-2026-12-06 → Lead-Log (Google Sheet) */
+  const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', CONSENT_V='v1r-2026-12-06';
+  let cfLead=null;
+  function cfLog(d){return Promise.race([fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>j.ip||''),new Promise(r=>setTimeout(()=>r(''),1500))]).catch(()=>'').then(ip=>{
+    d.ip=ip;d.token='ak_4217b273a7fc78856f82ff09';d.version=CONSENT_V;const body=JSON.stringify(d);
+    if(navigator.sendBeacon&&navigator.sendBeacon(LEADLOG_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return;
+    return fetch(LEADLOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:true}).catch(()=>{});});}
+  document.addEventListener('click',ev=>{
+    if(ev.target&&ev.target.id==='cf-no'){$('cf-ask').hidden=true;}
+    if(ev.target&&ev.target.id==='cf-yes'){ev.target.disabled=true;
+      cfLog(Object.assign({},cfLead||{},{einwilligung:true,quelle:'Website – Wachstums-Rechner, Danke-Ansicht',hinweis:'Nachträgliche Einwilligung über Danke-Ansicht (Button „Ja, gerne“), gleicher Wortlaut'}));
+      const fd=new FormData();fd.append('_subject','Anruf-Einwilligung nachträglich (Rechner) – '+((cfLead||{}).name||''));fd.append('_template','table');fd.append('_captcha','false');
+      fd.append('name',(cfLead||{}).name||'');fd.append('email',(cfLead||{}).email||'');fd.append('telefon',(cfLead||{}).telefon||'');fd.append('anruf_einwilligung','ja ('+CONSENT_V+', Danke-Ansicht)');
+      fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fd}).catch(()=>{});
+      $('cf-ask').hidden=true;$('cf-ask-ok').hidden=false;}
+  });
   function submitLead(e){
     e.preventDefault();
     const f=e.target, err=$('cf-err'), btn=$('cf-submit');
     if(!f.checkValidity()){err.hidden=false;const bad=f.querySelector(':invalid');if(bad)bad.focus();return false;}
     err.hidden=true; btn.disabled=true; btn.textContent='Wird gesendet …';
     const name=$('name').value.trim();
+    const callOK=$('cf-callok').checked;
+    cfLead={quelle:'Website – Wachstums-Rechner (aiclicks.de/roi-rechner.html)',firma:'',name:name,telefon:$('tel').value,email:$('mail').value,einwilligung:callOK,
+      hinweis:callOK?'Checkbox im Rechner-Formular aktiv angehakt (nicht vorausgewählt)':'Ohne Anruf-Einwilligung abgeschickt (Telefon nur für den angefragten Analyse-Call)',_honey:(f.querySelector('[name=_honey]')||{}).value||''};
+    cfLog(Object.assign({},cfLead));
     fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
       .then(r=>r.json()).then(j=>{
-        if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('.field,.consent,#cf-submit,.fine').forEach(el=>el.hidden=true);$('okname').textContent=name.split(' ')[0];$('cf-ok').hidden=false;}
+        if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('.field,.consent,.call-optin,#cf-submit,.fine').forEach(el=>el.hidden=true);$('okname').textContent=name.split(' ')[0];$('cf-ok').hidden=false;if(!cfLead.einwilligung)$('cf-ask').hidden=false;}
         else throw new Error('send failed');
       }).catch(()=>{
-        btn.disabled=false; btn.textContent='Kostenlose Wachstumsanalyse anfordern';
+        btn.disabled=false; btn.textContent='Meine kostenlose Analyse sichern';
         const body=encodeURIComponent('Name: '+name+'\nE-Mail: '+$('mail').value+'\nTelefon: '+$('tel').value+'\n\n'+$('rechner-ctx').value);
         window.location.href='mailto:marc@aiclicks.de?subject='+encodeURIComponent('Wachstumsanalyse – '+name)+'&body='+body;
       });
@@ -208,7 +238,7 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
   </div>
 </footer>
 <script>
-(function(){{var h=document.getElementById('top'),n=document.getElementById('navlinks'),b=document.getElementById('menuBtn');var s=function(){{h.classList.toggle('scrolled',window.scrollY>8)}};s();addEventListener('scroll',s,{{passive:true}});b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Schließen':'Menü';}});}})();
+(function(){var h=document.getElementById('top'),n=document.getElementById('navlinks'),b=document.getElementById('menuBtn');var s=function(){h.classList.toggle('scrolled',window.scrollY>8)};s();addEventListener('scroll',s,{passive:true});b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Schließen':'Menü';});})();
 </script>
 </body>
 </html>

@@ -110,7 +110,7 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
   </div>
 </footer>
 <script>
-(function(){{var h=document.getElementById('top'),n=document.getElementById('navlinks'),b=document.getElementById('menuBtn');var s=function(){{h.classList.toggle('scrolled',window.scrollY>8)}};s();addEventListener('scroll',s,{{passive:true}});b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Schließen':'Menü';}});}})();
+(function(){var h=document.getElementById('top'),n=document.getElementById('navlinks'),b=document.getElementById('menuBtn');var s=function(){h.classList.toggle('scrolled',window.scrollY>8)};s();addEventListener('scroll',s,{passive:true});b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Schließen':'Menü';});})();
 </script>
 </body>
 </html>
