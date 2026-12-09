@@ -80,7 +80,7 @@ FOOT = """
       <div>
         <h2>{cta_h}</h2>
         <p>{cta_p}</p>
-        <p style="margin-top:16px;font-size:14.5px">Oder direkt: <a href="tel:+4915129810072" style="color:#fff">+49 151 29810072</a> · <a href="mailto:marc@aiclicks.de" style="color:#fff">marc@aiclicks.de</a> · <a href="https://calendly.com/marc-aiclicks/30min" target="_blank" rel="noopener" style="color:#fff">Termin buchen</a></p>
+        <p style="margin-top:16px;font-size:14.5px">Oder direkt: <a href="tel:+4915129810072" style="color:#fff">+49 151 29810072</a> · <a href="mailto:marc@aiclicks.de" style="color:#fff">marc@aiclicks.de</a> · <a href="https://calendly.com/aiclicks/30min" target="_blank" rel="noopener" style="color:#fff">Termin buchen</a></p>
         <p style="margin-top:10px;font-size:13.5px">Autor: <a href="/#ueber" style="color:#fff">Marc Nothelfer</a>, Gründer AIclicks · Zuletzt aktualisiert: {today_de}</p>
       </div>
       <div><a href="/#kontakt" class="btn lg">Kostenloses Erstgespräch anfordern</a></div>
