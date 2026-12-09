@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0e14">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Dein Werbevideo für KYOTO ist fertig">
-<meta property="og:description" content="24 Sekunden, mit Sprecher und Musik – fertig für Instagram, Facebook und TikTok. Gehört dir, auch ohne Auftrag.">
+<meta property="og:description" content="24 Sekunden, mit Sprecher und Musik – fertig für Instagram, Facebook und TikTok. Musterentwurf zum Ansehen.">
 <meta property="og:image" content="https://aiclicks.de/fuer/simplyheat/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -61,10 +61,10 @@ footer a{color:var(--muted)}
   <p class="lead">24 Sekunden, Hochformat, mit Sprecher und Musik – entstanden nur aus den zwei KYOTO-Bildern und den Texten auf simplyheat.at.</p>
 
   <div class="video">
-    <video id="v" src="/fuer/simplyheat/video.mp4" poster="/fuer/simplyheat/poster.jpg" playsinline preload="metadata"></video>
+    <video id="v" src="/fuer/simplyheat/kyoto-5f83d3697f44.mp4" poster="/fuer/simplyheat/poster.jpg" playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture oncontextmenu="return false"></video>
     <button class="play" id="p" aria-label="Video mit Ton abspielen"><span>&#9654; Mit Ton ansehen</span></button>
   </div>
-  <p class="note">Gehört dir – auch ohne Auftrag. <a href="/fuer/simplyheat/video.mp4" download="KYOTO_Werbevideo_AIclicks.mp4">Video herunterladen</a></p>
+  <p class="note">Musterentwurf zum Ansehen – die Nutzungsrechte gibt es mit dem Auftrag.</p>
 
   <h2>Was jetzt möglich ist</h2>
   <ul><li>Mit euren echten Fotos – Wohnräume, Bad, Montage, das Touch-Display – wird jedes Video noch näher an eurem Produkt.</li><li>Der KYOTO spricht mehrere Käufergruppen an: Heizungstausch, Altbau-Sanierer, Ferienwohnungen, Badezimmer. Für jede baue ich ein eigenes Video mit eigenem Einstieg.</li><li>Nach wenigen Tagen Werbung zeigt sich, welche Botschaft die meisten Anfragen bringt – darauf bauen die nächsten Videos auf.</li></ul>
@@ -92,6 +92,7 @@ footer a{color:var(--muted)}
 <script>
 const v=document.getElementById('v'),p=document.getElementById('p');
 p.addEventListener('click',()=>{v.controls=true;v.play();p.remove();});
+v.addEventListener('contextmenu',ev=>ev.preventDefault());
 </script>
 </body>
 </html>
