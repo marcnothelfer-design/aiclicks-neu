@@ -569,3 +569,20 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px;font-size:15px;color
   .rv-grid::-webkit-scrollbar{display:none}
   .rv-card{flex:0 0 84%;scroll-snap-align:center;padding:20px}
 }
+
+/* Watch-Page Videobeispiel (ki-werbevideo-beispiel.html) */
+.watch .wrap{max-width:1040px}
+.watch-grid{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center;margin-top:8px}
+.watch-video{margin:0}
+.watch-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#0b0e14;box-shadow:0 20px 50px rgba(11,14,20,.18)}
+.watch-video figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
+.prose .scenes,.scenes{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prose .scenes li,.scenes li{margin:0;padding:0}
+.scenes img{display:block;width:100%;height:auto;border-radius:12px}
+.scenes span{display:block;font-size:14.5px;line-height:1.45;margin-top:8px}
+.scenes b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:760px){
+  .watch-grid{grid-template-columns:1fr;gap:24px}
+  .watch-video{max-width:340px;margin:0 auto}
+  .prose .scenes,.scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
