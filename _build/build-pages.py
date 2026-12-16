@@ -105,7 +105,7 @@ FOOT = """
       </div>
       <div>
         <h3>Rechtliches</h3>
-        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB</a><a href="/avv.html">AV-Vertrag</a>
       </div>
     </div>
     <div class="foot-bottom">
