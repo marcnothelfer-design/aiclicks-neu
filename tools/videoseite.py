@@ -35,10 +35,10 @@ body = f'''<div class="wrap">
 
   <h2>Wenn {T("du", "ihr")} mehr {T("willst", "wollt")}</h2>
   <div class="plans">
-    <div class="plan"><div class="p">Starter-Paket · 690 €</div><small>5 Videos mit 5 verschiedenen Einstiegen, in 3–5 Werktagen. Einmalig, kein Abo.</small></div>
-    <div class="plan"><div class="p">Growth · 1.490 € / Monat</div><small>8 neue Videos pro Monat, aufgebaut auf dem Gewinner. Monatlich kündbar.</small></div>
+    <div class="plan"><div class="p">Starter-Paket · 790 €</div><small>3 Werbeclips (je bis 30 Sek.) mit einem Konzept, in 3–5 Werktagen. Einmalig, kein Abo.</small></div>
+    <div class="plan"><div class="p">Growth · 1.790 € / Monat</div><small>8 neue Clips (je bis 30 Sek.) pro Monat, aufgebaut auf dem Gewinner. Monatlich kündbar.</small></div>
   </div>
-  <p class="note" style="margin-top:12px">Alle Preise netto. <a href="/#preise">Alle Pakete ansehen</a></p>
+  <p class="note" style="margin-top:12px">Alle Preise netto, Paketpreise gelten für Videos bis 30 Sekunden. <a href="/#preise">Alle Pakete ansehen</a></p>
 
   <h2>Wer dahinter steckt</h2>
   <div class="me"><img src="/marc-nothelfer.webp" alt="Marc Nothelfer"><p><b style="color:var(--ink)">Marc Nothelfer, AIclicks</b><br>Ich bewerbe meine eigenen Shops genau mit diesen Videos – eine Amazon-Marke mit über 1,7 Mio. $ Umsatz und einen Shopify-Shop mit 235.000 €. {T("Du sprichst", "Ihr sprecht")} direkt mit mir.</p></div>

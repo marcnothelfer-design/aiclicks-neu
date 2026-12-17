@@ -40,14 +40,14 @@ AGB = '''
 <p>1.2 Das Angebot richtet sich ausschließlich an Unternehmer im Sinne von § 14 BGB, also an Personen und Unternehmen, die in Ausübung ihrer gewerblichen oder selbständigen Tätigkeit handeln. Verbraucher sind vom Vertragsschluss ausgeschlossen.</p>
 <p>1.3 Abweichende oder ergänzende Geschäftsbedingungen des Kunden gelten nur, wenn AIclicks ihnen ausdrücklich in Textform zugestimmt hat.</p>
 
-<h2>2. Vertragsschluss, kostenloses Testvideo</h2>
+<h2>2. Vertragsschluss, Einstiegsangebot</h2>
 <p>2.1 Ein Vertrag kommt zustande, wenn der Kunde ein Angebot von AIclicks in Textform (z. B. E-Mail, Nachricht) annimmt oder AIclicks die Bestellung des Kunden in Textform bestätigt. Die Darstellung der Leistungen und Preise auf der Website ist kein bindendes Angebot.</p>
-<p>2.2 Das kostenlose Testvideo wird einmal pro Unternehmen erstellt, ist unverbindlich und begründet keine Pflicht zum Abschluss eines weiteren Vertrages. Der Kunde darf das Testvideo für sein eigenes Marketing nutzen. Ein Anspruch auf Erstellung eines Testvideos besteht nicht; AIclicks kann Anfragen ablehnen, insbesondere bei fehlenden Rechten am Material oder bei unzulässigen Inhalten.</p>
+<p>2.2 Das Einstiegsangebot „Erstes Werbevideo“ (149 € netto, bis 20 Sekunden, eine Korrekturrunde) wird einmal pro Unternehmen erstellt und begründet keine Pflicht zum Abschluss eines weiteren Vertrages; es gilt die Geld-zurück-Garantie nach Ziffer 6. Der Kunde darf das Video für sein eigenes Marketing nutzen. Ein Anspruch auf Erstellung besteht nicht; AIclicks kann Anfragen ablehnen, insbesondere bei fehlenden Rechten am Material oder bei unzulässigen Inhalten.</p>
 
 <h2>3. Leistungen</h2>
-<p>3.1 Art und Umfang der Leistung ergeben sich aus dem jeweiligen Angebot bzw. der Leistungsbeschreibung auf der Website zum Zeitpunkt der Bestellung (z. B. Einzelvideo, Starter-Paket, Growth- oder Scale-Abo, Objekt-Vermarktung, Betreuung von Werbekonten).</p>
+<p>3.1 Art und Umfang der Leistung ergeben sich aus dem jeweiligen Angebot bzw. der Leistungsbeschreibung auf der Website zum Zeitpunkt der Bestellung (z. B. Einzelvideo, Starter- oder Kampagnen-Paket, Growth- oder Scale-Abo, Objekt-Vermarktung, Betreuung von Werbekonten).</p>
 <p>3.2 Die Videos werden mit Hilfe von KI-Werkzeugen erstellt. AIclicks schuldet ein fertiges Video im vereinbarten Format und Umfang, nicht ein bestimmtes werbliches oder wirtschaftliches Ergebnis.</p>
-<p>3.3 Inklusive sind die im Angebot genannten Korrekturrunden (Standard: zwei; Einstiegsangebot Immobilien und Premium-Objektvideo: eine). Jede weitere Korrekturrunde kostet 79 € netto. Eine Korrekturrunde umfasst Änderungen an Text, Schnitt, Sprecher, Musik und Untertiteln; eine vollständig neue Konzeption ist ein neuer Auftrag.</p>
+<p>3.3 Inklusive sind die im Angebot genannten Korrekturrunden (Standard: zwei, gezählt ab Skript-Freigabe; Einstiegsangebote und Premium-Objektvideo: eine). Jede weitere Korrekturrunde kostet 99 € netto. Eine Korrekturrunde umfasst Änderungen an Text, Schnitt, Sprecher, Musik und Untertiteln; eine vollständig neue Konzeption ist ein neuer Auftrag.</p>
 <p>3.4 Lieferzeiten (z. B. 48 Stunden, 3 bis 5 Werktage) sind Richtwerte. Sie beginnen, sobald das vollständige Material des Kunden vorliegt und, bei Vorkasse, die Zahlung eingegangen ist.</p>
 
 <h2>4. Mitwirkung und Material des Kunden</h2>
@@ -63,7 +63,7 @@ AGB = '''
 <p>5.5 Der Kunde ist mit der Zustellung von Rechnungen per E-Mail im PDF-Format einverstanden.</p>
 
 <h2>6. Geld-zurück-Garantie (Einstiegsangebot)</h2>
-<p>6.1 Beim Einstiegsangebot „Erstes Projektvideo“ (149 € netto, einmal pro Unternehmen) kann der Kunde innerhalb von 7 Tagen nach Lieferung per E-Mail ohne Begründung die Erstattung verlangen. AIclicks erstattet den Betrag innerhalb von 14 Tagen.</p>
+<p>6.1 Beim Einstiegsangebot „Erstes Projektvideo“ bzw. „Erstes Werbevideo“ (149 € netto, einmal pro Unternehmen) kann der Kunde innerhalb von 7 Tagen nach Lieferung per E-Mail ohne Begründung die Erstattung verlangen. AIclicks erstattet den Betrag innerhalb von 14 Tagen.</p>
 <p>6.2 Mit der Erstattung entfallen die Nutzungsrechte an dem Video; der Kunde veröffentlicht es nicht und löscht vorhandene Kopien. Eine bereits erfolgte Veröffentlichung schließt die Garantie aus.</p>
 <p>6.3 Bucht der Kunde innerhalb von 30 Tagen nach Lieferung das Paket „Objekt-Vermarktung“, rechnet AIclicks die 149 € voll auf den ersten Monat an. Eine Erstattung und eine Anrechnung schließen sich aus.</p>
 

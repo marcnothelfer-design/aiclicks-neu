@@ -297,7 +297,7 @@ PAGES.append(dict(
     <thead><tr><th>Posten</th><th>Bei AIclicks</th></tr></thead>
     <tbody>
       <tr><td>Ads Management</td><td>ab 1.490 € / Monat – Setup, Kampagnenführung, Tracking, wöchentliches Reporting</td></tr>
-      <tr><td>Creatives</td><td>Werbevideo-Pakete ab 690 € – oder als monatlicher Nachschub im Ads-Paket</td></tr>
+      <tr><td>Creatives</td><td>Erstes KI-Werbevideo 149 €, Werbeclips ab 290 € (bis 30 Sek.), Starter-Paket mit 3 Clips 790 € – oder als monatlicher Nachschub im Ads-Paket</td></tr>
       <tr><td>Werbebudget</td><td>direkt an Meta; Empfehlung ab 1.000–1.500 € / Monat</td></tr>
       <tr><td>Setup-Gebühr / Laufzeit</td><td>keine / monatlich kündbar</td></tr>
     </tbody>
@@ -317,7 +317,7 @@ PAGES.append(dict(
 </div></div></section>
 """ + PROCESS + GUAR,
     faq=[
-        ("Was kostet Facebook- und Instagram-Werbung über eine Agentur?", "Bei AIclicks kostet Meta Ads Management ab 1.490 € pro Monat plus dein Werbebudget, das direkt an Meta geht. Werbevideos gibt es als Paket ab 690 € oder im Full Service ab 2.900 € pro Monat inklusive. Keine Setup-Gebühr, monatlich kündbar."),
+        ("Was kostet Facebook- und Instagram-Werbung über eine Agentur?", "Bei AIclicks kostet Meta Ads Management ab 1.490 € pro Monat plus dein Werbebudget, das direkt an Meta geht. Dein erstes Werbevideo kostet 149 € (mit Geld-zurück-Garantie), Werbeclips bis 30 Sekunden ab 290 €, das Starter-Paket mit drei Clips 790 € oder das Growth-Abo mit acht Clips für 1.790 € pro Monat. Keine Setup-Gebühr, monatlich kündbar."),
         ("Wie viel Werbebudget brauche ich für Meta Ads?", "Sinnvoll wird es ab etwa 1.000–1.500 € Werbebudget pro Monat. Metas Algorithmus braucht rund 50 Conversions pro Woche und Anzeigengruppe, um die Lernphase zu verlassen – zu kleine Budgets bleiben dauerhaft im Lernmodus."),
         ("Warum sind Creatives bei Meta Ads so wichtig?", "Weil Meta das Targeting weitgehend automatisiert hat. Ob eine Anzeige performt, entscheidet in erster Linie das Creative: der Hook in den ersten zwei Sekunden, das Angebot und das Format. Deshalb testen wir jede Woche neue Varianten – KI macht das bezahlbar."),
         ("Funktionieren Meta Ads für lokale Betriebe am Bodensee?", "Ja, sehr gut – für Fitnessstudios, Praxen, Gastronomie, Handwerk und Dienstleister mit einem klaren Angebot. Wir nutzen Radius-Targeting rund um den Standort und Lead-Formulare oder WhatsApp als Kontaktweg."),
@@ -394,10 +394,10 @@ PAGES.append(dict(
 # ---------------------------------------------------------------- KI-WERBEVIDEOS
 PAGES.append(dict(
     slug="ki-werbevideos.html", crumb="Werbevideos & Anzeigen", image="og-image.jpg",
-    title="Werbevideos &amp; Anzeigen erstellen lassen ab 690 € | AIclicks",
-    desc="Werbevideos &amp; Bild-Anzeigen erstellen lassen: aus deinem Material in Tagen statt Wochen – für Meta, TikTok, YouTube und Amazon. Pakete ab 690 €.",
+    title="Werbevideos &amp; Anzeigen erstellen lassen ab 149 € | AIclicks",
+    desc="Werbevideos &amp; Bild-Anzeigen erstellen lassen: aus deinem Material in Tagen statt Wochen – für Meta, TikTok, YouTube und Amazon. Erstes Video 149 €, Pakete ab 790 €.",
     service_name="Werbevideos & Anzeigen", service_type="Ad Creative Production",
-    audience="Onlineshops, lokale Betriebe, Dienstleister, Amazon-Marken", price="690", unit="Paket",
+    audience="Onlineshops, lokale Betriebe, Dienstleister, Amazon-Marken", price="790", unit="Paket",
     cta_h="Zeig uns dein Produkt – wir zeigen dir, was daraus wird.",
     cta_p="Schick uns Fotos oder Videos deines Angebots. In der kostenlosen Analyse zeigen wir dir, welche Creative-Formate für deine Zielgruppe funktionieren und was ein erstes Paket kostet.",
     body="""
@@ -405,7 +405,7 @@ PAGES.append(dict(
   <p class="crumbs"><a href="/">Start</a> › <a href="/#leistungen">Leistungen</a> › Werbevideos &amp; Anzeigen</p>
   <h1>Werbevideos in Tagen.<br>Nicht in Wochen.</h1>
   <p class="meta">Werbevideos &amp; Anzeigen für Meta, TikTok, YouTube und Amazon</p>
-  <p class="lead">Wir produzieren Werbevideos und Bild-Anzeigen aus deinem vorhandenen Foto- und Videomaterial – mit moderner Produktionstechnik statt Filmteam. Für Facebook, Instagram, TikTok, YouTube und Amazon. Mehr Varianten, schneller getestet, ab 690 € pro Paket. Ohne Filmteam, ohne Drehtag, ohne Wochen Wartezeit.</p>
+  <p class="lead">Wir produzieren Werbevideos und Bild-Anzeigen aus deinem vorhandenen Foto- und Videomaterial – mit moderner Produktionstechnik statt Filmteam. Für Facebook, Instagram, TikTok, YouTube und Amazon. Mehr Varianten, schneller getestet, ab 790 € pro Paket (3 Clips), das erste Video für 149 €. Ohne Filmteam, ohne Drehtag, ohne Wochen Wartezeit.</p>
   <div class="cta-row"><a href="/#kontakt" class="btn">Kostenloses Erstgespräch</a><a href="/meta-ads-agentur.html" class="btn secondary">Creatives + Meta Ads</a></div>
 </div></section>
 
@@ -427,7 +427,7 @@ PAGES.append(dict(
   <table class="tbl">
     <thead><tr><th></th><th>Werbevideos von AIclicks</th><th>Klassische Videoproduktion</th></tr></thead>
     <tbody>
-      <tr><td>Preis</td><td>ab 690 € pro Paket (mehrere Videos + Bild-Varianten)</td><td>2.000–15.000 € pro Video (Dreh, Team, Schnitt)</td></tr>
+      <tr><td>Preis</td><td>erstes Video 149 €, Pakete ab 790 € (mehrere Clips bis 30 Sek. + Bild-Varianten)</td><td>2.000–15.000 € pro Video (Dreh, Team, Schnitt)</td></tr>
       <tr><td>Lieferzeit</td><td>2–5 Werktage</td><td>3–8 Wochen</td></tr>
       <tr><td>Varianten</td><td>mehrere Hooks &amp; Formate inklusive</td><td>meist ein Master, Schnittvarianten kosten extra</td></tr>
       <tr><td>Ausgangsmaterial</td><td>deine Fotos/Videos, Renderings, Produktbilder</td><td>Drehtag vor Ort nötig</td></tr>
@@ -450,7 +450,7 @@ PAGES.append(dict(
 </div></div></section>
 """ + PROCESS + GUAR,
     faq=[
-        ("Was kostet ein Werbevideo mit KI?", "Werbevideo-Pakete bei AIclicks starten bei 690 € und enthalten mehrere Videos in verschiedenen Formaten plus Bild-Varianten. Ein klassisch produziertes Werbevideo kostet je nach Aufwand 2.000–15.000 €."),
+        ("Was kostet ein Werbevideo mit KI?", "Werbevideo-Pakete bei AIclicks starten bei 790 € (erstes Video 149 € mit Geld-zurück-Garantie) und enthalten mehrere Clips bis 30 Sekunden in verschiedenen Formaten plus Bild-Varianten. Ein klassisch produziertes Werbevideo kostet je nach Aufwand 2.000–15.000 €."),
         ("Welches Material brauche ich?", "Produktfotos, kurze Handyvideos, Logo und Farben reichen in der Regel. Je mehr echtes Material, desto authentischer das Ergebnis. Renderings oder Herstellerbilder funktionieren ebenfalls."),
         ("Wie lange dauert die Produktion?", "Erste Entwürfe nach 2–3 Werktagen, fertige Lieferung meist innerhalb von 5 Werktagen inklusive einer Korrekturrunde."),
         ("Für welche Plattformen eignen sich die Werbevideos?", "Meta (Facebook, Instagram Reels, Stories), TikTok, YouTube Shorts und In-Stream, Amazon Sponsored Brands Video sowie Landingpages und Produktseiten. Wir liefern jedes Video in den passenden Formaten."),
