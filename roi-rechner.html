@@ -119,15 +119,15 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
       <label class="consent"><input type="checkbox" required id="cf-consent"><span>Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
       <div class="call-optin">
         <span class="call-badge" aria-hidden="true">⭐ Empfohlen</span>
-        <label class="call-label"><input type="checkbox" id="cf-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ich will meine Analyse persönlich besprechen</b> – damit sie exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</span></label>
+        <label class="call-label"><input type="checkbox" id="cf-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ruft mich kurz an – dann ist meine Analyse schneller fertig.</b> AIclicks darf mich zu meiner Analyse und zu passenden Video-Paketen anrufen, auch über unsere KI-Mitarbeiterin. Dauert ca. 3 Minuten, jederzeit widerrufbar.</span></label>
       </div>
       <p class="fine" id="cf-err" hidden role="alert">Bitte Name, E-Mail und Telefon ausfüllen und den Datenschutz bestätigen.</p>
       <button class="btn lg" type="submit" id="cf-submit">Meine kostenlose Analyse sichern</button>
       <div id="cf-ok" class="ff-ok" hidden><b>Danke, <span id="okname">–</span>.</b><span>Marc meldet sich innerhalb von 24 Stunden mit deinem persönlichen Wachstums-Report.</span></div>
       <div id="cf-ask" class="call-ask" hidden>
-        <p class="call-q">Sollen wir dich kurz anrufen, damit deine Analyse perfekt wird?</p>
-        <p class="call-ask-txt">Ja, ich will meine Analyse persönlich besprechen – damit sie exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</p>
-        <div class="call-ask-btns"><button class="btn lg" type="button" id="cf-yes">Ja, gerne</button><button class="call-no" type="button" id="cf-no">Nein danke</button></div>
+        <p class="call-q">Noch schneller zu deiner Analyse: Sollen wir dich kurz anrufen?</p>
+        <p class="call-ask-txt">Ja, ruft mich kurz an – dann ist meine Analyse schneller fertig. AIclicks darf mich zu meiner Analyse und zu passenden Video-Paketen anrufen, auch über unsere KI-Mitarbeiterin. Dauert ca. 3 Minuten, jederzeit widerrufbar.</p>
+        <div class="call-ask-btns"><button class="btn lg" type="button" id="cf-yes">📞 Ja, ruft mich an</button><button class="call-no" type="button" id="cf-no">Nein danke</button></div>
       </div>
       <div id="cf-ask-ok" class="ff-ok" hidden><b>Super, danke!</b><span>Wir rufen dich zur Besprechung an – Termine bevorzugt ab 16 Uhr.</span></div>
       <p class="fine">Kostenlos &amp; unverbindlich · Antwort in 24 Stunden · Kein Verkaufsgespräch, ein Fahrplan</p>
@@ -170,8 +170,8 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
     $('assump').textContent=assumpText;
     $('rechner-ctx').value="Branche: "+branche+" | Budget: "+budget+" € | Auftragswert: "+wert+" € | Abschlussquote: "+Math.round(closeInput*100)+" % | Schätzung: "+$('umsatz').textContent+" / Monat";
   }
-  /* Anruf-Einwilligung v1r-2026-12-06 → Lead-Log (Google Sheet) */
-  const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', CONSENT_V='v1r-2026-12-06';
+  /* Anruf-Einwilligung v2r-2026-12-20 → Lead-Log (Google Sheet) */
+  const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', CONSENT_V='v2r-2026-12-20';
   let cfLead=null;
   function cfLog(d){return Promise.race([fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>j.ip||''),new Promise(r=>setTimeout(()=>r(''),1500))]).catch(()=>'').then(ip=>{
     d.ip=ip;d.token='ak_4217b273a7fc78856f82ff09';d.version=CONSENT_V;const body=JSON.stringify(d);
@@ -180,7 +180,7 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
   document.addEventListener('click',ev=>{
     if(ev.target&&ev.target.id==='cf-no'){$('cf-ask').hidden=true;}
     if(ev.target&&ev.target.id==='cf-yes'){ev.target.disabled=true;
-      cfLog(Object.assign({},cfLead||{},{einwilligung:true,quelle:'Website – Wachstums-Rechner, Danke-Ansicht',hinweis:'Nachträgliche Einwilligung über Danke-Ansicht (Button „Ja, gerne“), gleicher Wortlaut'}));
+      cfLog(Object.assign({},cfLead||{},{einwilligung:true,quelle:'Website – Wachstums-Rechner, Danke-Ansicht',hinweis:'Nachträgliche Einwilligung über Danke-Ansicht (Button „Ja, ruft mich an“), gleicher Wortlaut'}));
       const fd=new FormData();fd.append('_subject','Anruf-Einwilligung nachträglich (Rechner) – '+((cfLead||{}).name||''));fd.append('_template','table');fd.append('_captcha','false');
       fd.append('name',(cfLead||{}).name||'');fd.append('email',(cfLead||{}).email||'');fd.append('telefon',(cfLead||{}).telefon||'');fd.append('anruf_einwilligung','ja ('+CONSENT_V+', Danke-Ansicht)');
       fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fd}).catch(()=>{});
@@ -196,7 +196,8 @@ try{const c=JSON.parse(localStorage.getItem('cookie-consent')||'null');if(c&&c.m
     cfLead={quelle:'Website – Wachstums-Rechner (aiclicks.de/roi-rechner.html)',firma:'',name:name,telefon:$('tel').value,email:$('mail').value,einwilligung:callOK,
       hinweis:callOK?'Checkbox im Rechner-Formular aktiv angehakt (nicht vorausgewählt)':'Ohne Anruf-Einwilligung abgeschickt (Telefon nur für den angefragten Analyse-Call)',_honey:(f.querySelector('[name=_honey]')||{}).value||''};
     cfLog(Object.assign({},cfLead));
-    fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+    const fdl=new FormData(f);fdl.append('_autoresponse','Danke für deine Anfrage bei AIclicks! Marc meldet sich innerhalb von 24 Stunden mit deinem persönlichen Wachstums-Report.'+(callOK?' Wir rufen dich wie gewünscht kurz an.':'\n\nNoch schneller geht es mit einem kurzen Anruf (ca. 3 Minuten) – ein Klick genügt:\nhttps://aiclicks.de/rueckruf.html?f=analyse')+'\n\nViele Grüße\nMarc Nothelfer, AIclicks\nhttps://aiclicks.de');
+    fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fdl})
       .then(r=>r.json()).then(j=>{
         if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('.field,.consent,.call-optin,#cf-submit,.fine').forEach(el=>el.hidden=true);$('okname').textContent=name.split(' ')[0];$('cf-ok').hidden=false;if(!cfLead.einwilligung)$('cf-ask').hidden=false;}
         else throw new Error('send failed');

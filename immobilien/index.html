@@ -104,6 +104,8 @@ input,select,textarea{width:100%;background:var(--paper);border:1px solid var(--
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,224,198,.5);border-color:transparent}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);font-weight:400}
 .consent input{width:auto;margin-top:4px}
+.call-optin{position:relative;padding:18px 16px 16px;border:1px solid rgba(0,224,198,.45);border-radius:12px;background:rgba(0,224,198,.07)}.call-badge{position:absolute;top:-11px;left:14px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:700;line-height:1.6}.call-label{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--ink);font-weight:400;cursor:pointer;margin:0}.call-label input{width:22px;height:22px;margin-top:2px;flex:none}.call-label b{font-weight:700}.call-ask{padding:20px 18px;border-radius:12px;border:1px solid rgba(0,224,198,.45);background:var(--paper-2);display:grid;gap:12px}.call-q{font-size:20px;line-height:1.25;font-weight:700;margin:0}.call-ask-txt{font-size:15.5px;line-height:1.5;margin:0}.call-ask-btns{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.call-no{background:none;border:0;color:var(--ink-2);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:8px 4px}
+
 .ok{background:rgba(0,224,198,.1);border:1px solid rgba(0,224,198,.4);border-radius:14px;padding:16px;color:var(--ink-2)}
 .ok b{color:var(--ink);display:block;margin-bottom:4px}
 .err{color:#ff8a8a;font-size:14px}
@@ -225,9 +227,12 @@ footer a{color:var(--muted)}
         <div><label for="f-budget">Monatliches Werbebudget *</label>
           <select id="f-budget" name="budget" required><option value="">Bitte wählen …</option><option>Noch keins</option><option>Unter 1.000 €</option><option>1.000 – 3.000 €</option><option>Über 3.000 €</option></select></div>
         <label class="consent"><input type="checkbox" id="f-consent" required><span>Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
-        <p class="err" id="f-err" hidden>Bitte füllen Sie die Pflichtfelder aus und bestätigen Sie den Datenschutz.</p>
+        <div class="call-optin"><span class="call-badge" aria-hidden="true">⭐ Empfohlen</span><label class="call-label"><input type="checkbox" id="f-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, rufen Sie mich kurz an – dann ist mein Projektvideo schneller fertig.</b> AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über die KI-Mitarbeiterin von AIclicks. Dauert ca. 3 Minuten, jederzeit widerrufbar.</span></label></div>
+        <p class="err" id="f-err" hidden>Bitte füllen Sie die Pflichtfelder aus und bestätigen Sie den Datenschutz. Für den Rückruf bitte auch Ihre Telefonnummer angeben.</p>
         <button class="btn main" type="submit" id="f-submit">Erstes Projektvideo für 149 € sichern</button>
         <div class="ok" id="f-ok" hidden><b>Danke – ist angekommen.</b>Marc meldet sich innerhalb von 24 Stunden und schickt Ihnen die Rechnung über 149 €. Ihr Exposé (PDF) können Sie direkt an <a href="mailto:marc@aiclicks.de">marc@aiclicks.de</a> schicken.</div>
+        <div class="call-ask" id="f-ask" hidden><p class="call-q">Noch schneller zum Projektvideo: Sollen wir Sie kurz anrufen?</p><p class="call-ask-txt">Ja, rufen Sie mich kurz an – dann ist mein Projektvideo schneller fertig. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über die KI-Mitarbeiterin von AIclicks. Dauert ca. 3 Minuten, jederzeit widerrufbar.</p><div><label for="f-tel2">Ihre Telefonnummer</label><input id="f-tel2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 …"></div><div class="call-ask-btns"><button class="btn main" type="button" id="f-yes">📞 Ja, rufen Sie mich an</button><button class="call-no" type="button" id="f-no">Nein danke</button></div><p class="err" id="f-ask-err" hidden>Bitte geben Sie Ihre Telefonnummer ein.</p></div>
+        <div class="ok" id="f-ask-ok" hidden><b>Danke!</b>Wir rufen Sie kurz an – Termine mit Marc bevorzugt ab 16 Uhr.</div>
         <p class="fine">149 € zzgl. USt. · Zahlung per Rechnung erst nach unserer Rückmeldung · Geld-zurück-Garantie</p>
       </form>
     </div>
@@ -269,22 +274,33 @@ footer a{color:var(--muted)}
 <script>
 const v=document.getElementById('v'),p=document.getElementById('p');
 p.addEventListener('click',()=>{v.controls=true;v.play();p.remove();});
-const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec',LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09',CONSENT_V='v1-2026-12-06';
+const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec',LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09',CONSENT_V='v2i-2026-12-20';let immoLead=null;
 function logLead(d){d.token=LEADLOG_TOKEN;d.version=CONSENT_V;const b=JSON.stringify(d);
   if(navigator.sendBeacon&&navigator.sendBeacon(LEADLOG_URL,new Blob([b],{type:'text/plain;charset=utf-8'})))return;
   fetch(LEADLOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b,keepalive:true}).catch(()=>{});}
 document.getElementById('immoform').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,g=n=>(f.querySelector('[name='+n+']')||{}).value||'',err=document.getElementById('f-err');
+  const callOK=document.getElementById('f-callok').checked,telIn=document.getElementById('f-tel');telIn.required=callOK;
   if(!f.checkValidity()){err.hidden=false;const bad=f.querySelector(':invalid');if(bad)bad.focus();return;}
   err.hidden=true;const btn=document.getElementById('f-submit');btn.disabled=true;btn.textContent='Wird gesendet …';
   if(window.fbq)fbq('track','Lead',{content_name:'Immobilien 149',value:149,currency:'EUR'});
-  logLead({quelle:'Website – Immobilien-Formular 149 € (aiclicks.de/immobilien)',firma:g('firma'),name:g('name'),telefon:'',email:g('email'),einwilligung:false,hinweis:'Immobilien-Anfrage, keine Anruf-Einwilligung abgefragt',_honey:g('_honey')});
+  immoLead={quelle:'Website – Immobilien-Formular 149 € (aiclicks.de/immobilien)',firma:g('firma'),name:g('name'),telefon:callOK?g('telefon'):'',email:g('email'),einwilligung:callOK,hinweis:(callOK?'Checkbox im Formular aktiv angehakt (nicht vorausgewählt)':'Ohne Anruf-Einwilligung abgeschickt')+' | '+[g('rolle'),g('projekt'),g('budget')].filter(Boolean).join(', '),_honey:g('_honey')};
+  logLead(Object.assign({},immoLead));
   const fd=new FormData(f);fd.append('_subject','Immobilien-Anfrage 149 € – '+g('firma'));fd.append('_template','table');fd.append('_captcha','false');
+  fd.append('_autoresponse','Vielen Dank für Ihre Anfrage bei AIclicks! Marc meldet sich innerhalb von 24 Stunden und schickt Ihnen die Rechnung über 149 €. Ihr Exposé, Pläne oder Bilder können Sie einfach als Antwort auf diese Mail oder an marc@aiclicks.de schicken.'+(callOK?' Wir rufen Sie wie gewünscht kurz an.':'\n\nNoch schneller geht es mit einem kurzen Anruf (ca. 3 Minuten) – ein Klick genügt:\nhttps://aiclicks.de/rueckruf.html?f=immo')+'\n\nBeispielvideo: https://aiclicks.de/immobilien\n\nViele Grüße\nMarc Nothelfer, AIclicks');
   fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(r=>r.json()).then(j=>{
-    if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('div:not(#f-ok),.consent,#f-submit,.fine').forEach(el=>el.hidden=true);document.getElementById('f-ok').hidden=false;}else throw 0;
+    if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('div:not(#f-ok),.consent,#f-submit,.fine').forEach(el=>el.hidden=true);document.getElementById('f-ok').hidden=false;if(!callOK){const a=document.getElementById('f-ask');a.hidden=false;a.querySelectorAll('div').forEach(el=>el.hidden=false);document.getElementById('f-tel2').value=g('telefon');}}else throw 0;
   }).catch(()=>{btn.disabled=false;btn.textContent='Erstes Projektvideo für 149 € sichern';
     location.href='mailto:marc@aiclicks.de?subject='+encodeURIComponent('Immobilien-Anfrage 149 € – '+g('firma'))+'&body='+encodeURIComponent('Name: '+g('name')+'\nFirma: '+g('firma')+'\nE-Mail: '+g('email')+'\nTelefon: '+g('telefon')+'\nRolle: '+g('rolle')+'\nProjekt: '+g('projekt')+'\nExposé: '+g('expose_link')+'\nBudget: '+g('budget'));});
 });
+document.getElementById('f-no').addEventListener('click',()=>{document.getElementById('f-ask').hidden=true;});
+document.getElementById('f-yes').addEventListener('click',ev=>{const p=document.getElementById('f-tel2').value.trim(),er=document.getElementById('f-ask-err');
+  if(p.replace(/\D/g,'').length<6){er.hidden=false;return;}er.hidden=true;ev.target.disabled=true;
+  const d=Object.assign({},immoLead||{},{telefon:p,einwilligung:true,quelle:'Website – Immobilien Danke-Ansicht',hinweis:'Nachträgliche Einwilligung über Danke-Ansicht (Button „Ja, rufen Sie mich an“), gleicher Wortlaut'});logLead(d);
+  const fd=new FormData();fd.append('_subject','Anruf-Einwilligung nachträglich (Immobilien) – '+(d.firma||''));fd.append('_template','table');fd.append('_captcha','false');
+  fd.append('name',d.name||'');fd.append('firma',d.firma||'');fd.append('email',d.email||'');fd.append('telefon',p);fd.append('anruf_einwilligung','ja ('+CONSENT_V+', Danke-Ansicht)');
+  fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fd}).catch(()=>{});
+  document.getElementById('f-ask').hidden=true;document.getElementById('f-ask-ok').hidden=false;if(window.fbq)fbq('track','Contact',{content_name:'Anruf-Einwilligung Immobilien'});});
 </script>
 </body>
 </html>

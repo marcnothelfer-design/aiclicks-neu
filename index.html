@@ -947,17 +947,17 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
         <label class="consent"><input type="checkbox" required id="ff-consent"><span>Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
         <div class="call-optin" id="ff-call">
           <span class="call-badge" aria-hidden="true">⭐ Empfohlen</span>
-          <label class="call-label"><input type="checkbox" id="ff-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ich will mein erstes Video persönlich abstimmen</b> – damit es exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</span></label>
+          <label class="call-label"><input type="checkbox" id="ff-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ruft mich kurz an – dann ist mein Video schneller fertig.</b> AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unsere KI-Mitarbeiterin. Dauert ca. 3 Minuten, jederzeit widerrufbar.</span></label>
           <div class="field call-phone" id="ff-phone-wrap" hidden><label for="ff-phone">Deine Telefonnummer *</label><input id="ff-phone" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 151 …"></div>
         </div>
         <p class="fine" id="ff-err" hidden role="alert">Bitte fülle Name, E-Mail, Link und Werbebudget aus und bestätige den Datenschutz. Wenn du die Abstimmung per Anruf willst, gib bitte auch deine Telefonnummer an.</p>
         <button class="btn lg" type="submit" id="ff-submit">Mein erstes Video für 149 € sichern</button>
         <div id="ff-ok" class="ff-ok" hidden><b>Danke – ist angekommen.</b><span id="ff-ok-txt">Marc meldet sich innerhalb von 24 Stunden mit zwei, drei Fragen zu deinem Produkt. Dein erstes Video bekommst du innerhalb von 48 Stunden danach. Wenn es schneller gehen soll: anrufen oder WhatsApp schreiben.</span></div>
         <div id="ff-ask" class="call-ask" hidden>
-          <p class="call-q">Sollen wir dich kurz anrufen, damit dein Video perfekt wird?</p>
-          <p class="call-ask-txt">Ja, ich will mein erstes Video persönlich abstimmen – damit es exakt zu meinem Business passt. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unseren KI-Assistenten. Jederzeit widerrufbar.</p>
+          <p class="call-q">Noch schneller zu deinem Video: Sollen wir dich kurz anrufen?</p>
+          <p class="call-ask-txt">Ja, ruft mich kurz an – dann ist mein Video schneller fertig. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unsere KI-Mitarbeiterin. Dauert ca. 3 Minuten, jederzeit widerrufbar.</p>
           <div class="field"><label for="ff-phone2">Deine Telefonnummer</label><input id="ff-phone2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 151 …"></div>
-          <div class="call-ask-btns"><button class="btn lg" type="button" id="ff-yes">Ja, gerne</button><button class="call-no" type="button" id="ff-no">Nein danke</button></div>
+          <div class="call-ask-btns"><button class="btn lg" type="button" id="ff-yes">📞 Ja, ruft mich an</button><button class="call-no" type="button" id="ff-no">Nein danke</button></div>
           <p class="fine" id="ff-ask-err" hidden role="alert">Bitte gib deine Telefonnummer ein.</p>
         </div>
         <div id="ff-ask-ok" class="ff-ok" hidden><b>Super, danke!</b><span>Wir rufen dich zur Abstimmung an – Termine bevorzugt ab 16 Uhr.</span></div>
@@ -1117,7 +1117,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>a.addEventListener('cli
 document.querySelectorAll('a[href*="calendly"]').forEach(a=>a.addEventListener('click',()=>{trackConversion(CONV.form,100);trackFB('Contact',{content_name:'Calendly Click'});}));
 
 /* Lead-Formular: FormSubmit (AJAX) + Einwilligungs-Log (Google Sheet), Fallback mailto */
-const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09', CONSENT_V='v1-2026-12-06';
+const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09', CONSENT_V='v2-2026-12-20';
 const callBox=document.getElementById('ff-callok'), phoneWrap=document.getElementById('ff-phone-wrap'), phoneIn=document.getElementById('ff-phone');
 if(callBox){callBox.addEventListener('change',()=>{phoneWrap.hidden=!callBox.checked;phoneIn.required=callBox.checked;if(callBox.checked)phoneIn.focus();});}
 function getIP(){return Promise.race([fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>j.ip||''),new Promise(r=>setTimeout(()=>r(''),1500))]).catch(()=>'');}
@@ -1128,6 +1128,9 @@ function logLead(data){return getIP().then(ip=>{data.ip=ip;data.token=LEADLOG_TO
   if(navigator.sendBeacon&&navigator.sendBeacon(LEADLOG_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return;
   return fetch(LEADLOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:true}).catch(()=>{});});}
 let lastLead=null;
+function autoText(ok,sie){return sie
+  ?'Vielen Dank für Ihre Anfrage bei AIclicks! Marc meldet sich innerhalb von 24 Stunden bei Ihnen.'+(ok?' Wir rufen Sie wie gewünscht kurz an.':'\n\nNoch schneller geht es mit einem kurzen Anruf (ca. 3 Minuten) – ein Klick genügt:\nhttps://aiclicks.de/rueckruf.html?f=sie')+'\n\nViele Grüße\nMarc Nothelfer, AIclicks\nhttps://aiclicks.de'
+  :'Danke für deine Anfrage bei AIclicks! Marc meldet sich innerhalb von 24 Stunden bei dir.'+(ok?' Wir rufen dich wie gewünscht kurz an.':'\n\nNoch schneller zu deinem Video mit einem kurzen Anruf (ca. 3 Minuten) – ein Klick genügt:\nhttps://aiclicks.de/rueckruf.html')+'\n\nViele Grüße\nMarc Nothelfer, AIclicks\nhttps://aiclicks.de';}
 function sendLead(e){
   e.preventDefault();
   const f=e.target, g=n=>(f.querySelector('[name='+n+']')||{}).value||'';
@@ -1141,7 +1144,8 @@ function sendLead(e){
   lastLead={quelle:'Website – Testvideo-Formular (aiclicks.de)',firma:firmaFromUrl(g('url')),name:g('name'),telefon:consentOK?g('telefon'):'',email:g('email'),einwilligung:consentOK,
     hinweis:consentOK?'Checkbox im Formular aktiv angehakt (nicht vorausgewählt)':'Ohne Anruf-Einwilligung abgeschickt',_honey:g('_honey')};
   logLead(Object.assign({},lastLead));
-  fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+  const fdl=new FormData(f);fdl.append('_autoresponse',autoText(consentOK,false));
+  fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fdl})
     .then(r=>r.json()).then(j=>{
       if(j&&(j.success==='true'||j.success===true)){f.querySelectorAll('.field,.consent,.call-optin,#ff-submit,.fine').forEach(el=>el.hidden=true);document.getElementById('ff-ok').hidden=false;if(!lastLead.einwilligung){document.getElementById('ff-ask').hidden=false;document.querySelectorAll('#ff-ask .field').forEach(el=>el.hidden=false);}}
       else throw new Error('send failed');
@@ -1159,7 +1163,7 @@ function sendLead(e){
   yes.addEventListener('click',()=>{const p=document.getElementById('ff-phone2').value.trim(),err=document.getElementById('ff-ask-err');
     if(p.replace(/\D/g,'').length<6){err.hidden=false;document.getElementById('ff-phone2').focus();return;}
     err.hidden=true;yes.disabled=true;
-    const d=Object.assign({},lastLead||{},{telefon:p,einwilligung:true,quelle:'Website – Danke-Seite (aiclicks.de)',hinweis:'Nachträgliche Einwilligung über Danke-Seite (Button „Ja, gerne“), gleicher Wortlaut'});
+    const d=Object.assign({},lastLead||{},{telefon:p,einwilligung:true,quelle:'Website – Danke-Seite (aiclicks.de)',hinweis:'Nachträgliche Einwilligung über Danke-Seite (Button „Ja, ruft mich an“), gleicher Wortlaut'});
     logLead(d);
     const fd=new FormData();fd.append('_subject','Anruf-Einwilligung nachträglich – '+(d.name||''));fd.append('_template','table');fd.append('_captcha','false');
     fd.append('name',d.name||'');fd.append('email',d.email||'');fd.append('telefon',p);fd.append('anruf_einwilligung','ja ('+CONSENT_V+', Danke-Seite)');
