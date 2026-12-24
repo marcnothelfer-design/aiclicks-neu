@@ -1029,16 +1029,20 @@
 (function(){
   const v=document.getElementById('heroVideo'),b=document.getElementById('heroSound');
   if(!v||!b)return;
-  b.addEventListener('click',()=>{
-    v.muted=!v.muted; if(!v.muted){v.currentTime=0;v.play().catch(()=>{});pauseOthers(v);}
-    b.setAttribute('aria-pressed',String(!v.muted));
-    b.classList.toggle('is-on',!v.muted);
-    b.querySelector('span').textContent=v.muted?'Ton an':'Ton aus';
-    b.setAttribute('aria-label',v.muted?'Ton einschalten':'Ton ausschalten');
-  });
+  /* Ton ist Standard: Der Film läuft mit Ton, sobald der Browser es erlaubt (erster Klick/Tipp auf der Seite); der Knopf schaltet ihn aus. */
+  let want=true,inView=true;
+  const ui=()=>{const on=!v.muted;b.setAttribute('aria-pressed',String(on));b.classList.toggle('is-on',on);b.querySelector('span').textContent=on?'Ton aus':'Ton an';b.setAttribute('aria-label',on?'Ton ausschalten':'Ton einschalten');};
+  const othersPlaying=()=>[...document.querySelectorAll('video')].some(o=>o!==v&&!o.paused);
+  const playMuted=()=>{v.muted=true;v.play().catch(()=>{});ui();};
+  const playLoud=()=>{v.muted=false;v.play().then(()=>{pauseOthers(v);ui();}).catch(playMuted);};
+  const active=()=>!navigator.userActivation||navigator.userActivation.hasBeenActive;
+  const start=()=>{ if(want&&active()&&!othersPlaying())playLoud(); else playMuted(); };
+  b.addEventListener('click',()=>{ want=v.muted; if(want){v.currentTime=0;playLoud();} else {v.muted=true;ui();} });
+  const first=e=>{ if(e.target&&e.target.closest&&e.target.closest('#heroSound,[data-vid]'))return; if(want&&v.muted&&inView&&!othersPlaying())playLoud(); };
+  ['click','keydown'].forEach(t=>addEventListener(t,first,true));
   if('IntersectionObserver' in window){
-    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){v.play().catch(()=>{});} else {v.pause(); if(!v.muted){v.muted=true;b.classList.remove('is-on');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Ton an';} } }),{threshold:.25}).observe(v);
-  }
+    new IntersectionObserver(es=>es.forEach(e=>{ inView=e.isIntersecting; if(inView)start(); else v.pause(); }),{threshold:.25}).observe(v);
+  } else start();
 })();
 
 /* Beispiel-Videos: Tippen = abspielen mit Ton, nur eins gleichzeitig */
