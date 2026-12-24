@@ -645,3 +645,11 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px;font-size:15px;color
 @media(min-width:861px){.hero-video .hero-grid{grid-template-columns:.9fr 1.1fr}}
 @media(max-width:700px){.phone-hero.hero-film{border-radius:16px}.phone-hero.hero-film video{border-radius:15px}.phone-hero.hero-film .sound{padding:8px 12px;font-size:13px}}
 .hero-cap{max-width:560px;margin:0 auto;text-align:center}
+/* Handy/Tablet: Film direkt unter der Ueberschrift */
+@media(max-width:860px){
+  .hero-video .hero-grid{gap:0}
+  .hero-video .hero-grid>div:first-child{display:contents}
+  .hero-video .hero-grid h1{order:0}
+  .hero-video .hero-demo{order:1;margin:22px 0 20px;padding-top:0}
+  .hero-video .hero-grid>div:first-child>*:not(h1){order:2}
+}
