@@ -29,8 +29,9 @@
 <meta name="twitter:image" content="https://aiclicks.de/og-image.jpg">
 <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/media/spot-nova.jpg" as="image">
-<link rel="stylesheet" href="/styles.css?v=20261224">
+<link rel="preload" href="/media/film-aiclicks-16x9.jpg" as="image" media="(min-width:701px)">
+<link rel="preload" href="/media/film-aiclicks-9x16.jpg" as="image" media="(max-width:700px)">
+<link rel="stylesheet" href="/styles.css?v=20261225">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -276,20 +277,6 @@
     },
     {
       "@type": "VideoObject",
-      "@id": "https://aiclicks.de/#demo-video",
-      "name": "Vom Handyfoto zum Werbevideo – KI-Werbevideo Beispiel Kopfhörer (AIclicks)",
-      "description": "Aus einem einfachen Handyfoto von Kopfhörern entsteht in 48 Stunden eine fertige Werbeanzeige mit Szenen, Stimme und Musik – komplett mit KI produziert.",
-      "thumbnailUrl": "https://aiclicks.de/media/spot-nova.jpg",
-      "contentUrl": "https://aiclicks.de/media/spot-nova.mp4",
-      "uploadDate": "2026-12-01",
-      "duration": "PT23S",
-      "inLanguage": "de",
-      "publisher": {
-        "@id": "https://aiclicks.de/#organization"
-      }
-    },
-    {
-      "@type": "VideoObject",
       "@id": "https://aiclicks.de/#video-kinospot",
       "name": "KI-Werbevideo Beispiel Parfum – Kinospot aus einem Handyfoto (AIclicks)",
       "description": "Aus einem Handyfoto eines Parfums entsteht ein Werbefilm wie vom großen Dreh – ohne Set, Crew oder Model. Komplett mit KI produziert: Szenen, Sprecherstimme auf Deutsch, Musik und Untertitel.",
@@ -436,7 +423,7 @@
         "url": "https://aiclicks.de/og-image.jpg"
       },
       "video": {
-        "@id": "https://aiclicks.de/#demo-video"
+        "@id": "https://aiclicks.de/#video-imagefilm"
       }
     },
     {
@@ -554,34 +541,16 @@
       <a class="rv-hero rise" style="--i:4" href="#stimmen"><span class="rv-stars" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google · 7 Rezensionen</a>
     </div>
     <div class="hero-demo rise" style="--i:2">
-      <figure class="phone phone-hero">
-        <video id="heroVideo" src="/media/spot-nova.mp4" poster="/media/spot-nova.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Beispiel-Werbevideo: Aus einem Handyfoto wird eine fertige Anzeige"></video>
+      <figure class="phone phone-hero hero-film">
+        <video id="heroVideo" poster="/media/film-aiclicks-16x9.jpg" muted autoplay loop playsinline preload="metadata" aria-label="AIclicks-Imagefilm: Vom Produktfoto zum fertigen Werbespot">
+          <source src="/media/film-aiclicks-9x16.mp4" media="(max-width:700px)" type="video/mp4">
+          <source src="/media/film-aiclicks-16x9.mp4" type="video/mp4">
+        </video>
+        <script>if(matchMedia('(max-width:700px)').matches)document.getElementById('heroVideo').poster='/media/film-aiclicks-9x16.jpg';</script>
         <button class="sound" type="button" id="heroSound" aria-pressed="false" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l4 6M21 9l-4 6"/></svg><span>Ton an</span></button>
       </figure>
-      <figcaption class="demo-cap">
-        <img src="/media/spot-nova-vorher-m.webp" alt="Das Handyfoto der Kopfhörer, aus dem das Video entstand" width="480" height="853" loading="lazy" decoding="async">
-        <span><b>Aus diesem Handyfoto</b> ist das Video links entstanden. 22 Sekunden, komplett mit KI produziert – Bild, Bewegung, Stimme, Musik.</span>
-      </figcaption>
+      <p class="fine hero-cap">AIclicks in 50 Sekunden – komplett mit KI produziert: Bild, Bewegung, Stimme, Musik. Die Marken im Film sind Demo-Produkte, die Kundenszenen echte Projekte. Musik: „Five Armies“ von <a href="https://incompetech.com/" rel="noopener">Kevin MacLeod</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>.</p>
     </div>
-  </div>
-</section>
-
-<!-- IMAGEFILM -->
-<section id="film" class="soft">
-  <div class="wrap">
-    <div class="section-head center">
-      <h2>AIclicks in 50 Sekunden.</h2>
-      <p>Sneaker, Uhr, Parfum, Sportwagen, Villa – jede Szene in diesem Film ist mit KI entstanden. Kein Dreh, kein Studio, keine Crew. Tippe auf den Film, um ihn mit Ton zu sehen.</p>
-    </div>
-    <figure class="vid film-wide" data-vid>
-      <video src="/media/film-aiclicks-16x9.mp4" poster="/media/film-aiclicks-16x9.jpg" preload="none" playsinline aria-label="Video: AIclicks-Imagefilm – vom Produktfoto zum Werbespot"></video>
-      <button class="play" type="button" aria-label="Video abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-    </figure>
-    <figure class="phone vid film-tall" data-vid>
-      <video src="/media/film-aiclicks-9x16.mp4" poster="/media/film-aiclicks-9x16.jpg" preload="none" playsinline aria-label="Video: AIclicks-Imagefilm im Hochformat – vom Produktfoto zum Werbespot"></video>
-      <button class="play" type="button" aria-label="Video abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-    </figure>
-    <p class="fine demo-note film-note">Die Marken im Film sind Demo-Produkte, die Kundenszenen echte Projekte. Musik in unseren Filmen: „Five Armies“ von <a href="https://incompetech.com/" rel="noopener">Kevin MacLeod</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>.</p>
   </div>
 </section>
 
@@ -747,19 +716,6 @@
       </li>
     </ul>
     <p class="fine rv-note">Originaltexte aus unserem Google-Unternehmensprofil, teils gekürzt (Stand 22.12.2026). Google prüft Rezensionen nicht darauf, ob sie von Kunden stammen; wir zeigen alle vorhandenen Rezensionen, nicht nur ausgewählte. <a href="https://search.google.com/local/reviews?placeid=ChIJtVOUBuWod2gR8aQd-ddefxk" target="_blank" rel="noopener">Alle Rezensionen bei Google lesen</a></p>
-  </div>
-</section>
-
-<!-- CTA ZWISCHENBAND -->
-<section class="cta-band">
-  <div class="wrap">
-    <div class="cta-band-in">
-      <div>
-        <h2>Dein Produkt könnte das nächste sein.</h2>
-        <p>Schick uns ein Handyfoto und deinen Shop-Link. In 48 Stunden hast du dein erstes Werbevideo – für 149 €, mit Geld-zurück-Garantie.</p>
-      </div>
-      <a href="#kontakt" class="btn lg">Erstes Video für 149 € sichern</a>
-    </div>
   </div>
 </section>
 
