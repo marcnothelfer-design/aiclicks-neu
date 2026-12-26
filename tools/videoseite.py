@@ -41,7 +41,7 @@ body = f'''<div class="wrap">
   <p class="note" style="margin-top:12px">Alle Preise netto, Paketpreise gelten für Videos bis 30 Sekunden. <a href="/#preise">Alle Pakete ansehen</a></p>
 
   <h2>Wer dahinter steckt</h2>
-  <div class="me"><img src="/marc-nothelfer.webp" alt="Marc Nothelfer"><p><b style="color:var(--ink)">Marc Nothelfer, AIclicks</b><br>Ich bewerbe meine eigenen Shops genau mit diesen Videos – eine Amazon-Marke mit über 1,7 Mio. $ Umsatz und einen Shopify-Shop mit 235.000 €. {T("Du sprichst", "Ihr sprecht")} direkt mit mir.</p></div>
+  <div class="me"><img src="/marc-nothelfer.webp" alt="Marc Nothelfer"><p><b style="color:var(--ink)">Marc Nothelfer, AIclicks</b><br>Ich bewerbe meine eigenen Shops genau mit diesen Videos – eine Amazon-Marke mit über 1,9 Mio. $ Umsatz und einen Shopify-Shop mit 235.000 €. {T("Du sprichst", "Ihr sprecht")} direkt mit mir.</p></div>
 
   <div class="cta">
     <a class="btn main" href="https://calendly.com/aiclicks/30min">Gespräch buchen (Mo–Fr ab 16 Uhr)</a>
