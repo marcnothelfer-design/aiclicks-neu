@@ -653,3 +653,4 @@ footer{border-top:1px solid var(--line);padding:64px 0 44px;font-size:15px;color
   .hero-video .hero-demo{order:1;margin:22px 0 20px;padding-top:0}
   .hero-video .hero-grid>div:first-child>*:not(h1){order:2}
 }
+.h1-top{display:block;font-family:var(--text,Inter,sans-serif);font-size:15px;line-height:1.4;letter-spacing:0;font-weight:600;color:var(--accent);margin-bottom:12px}
