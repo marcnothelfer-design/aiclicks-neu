@@ -222,7 +222,7 @@ PAGES.append(dict(
   </ul>
 
   <h2>Google Ads für Onlineshops: Shopping &amp; Performance Max</h2>
-  <p>Für E-Commerce setzen wir auf Google Shopping und Performance Max mit sauberem Produktfeed, Margen-basierten ROAS-Zielen und Suchkampagnen für Marken- und Kategoriebegriffe. Wir betreiben selbst einen Shopify-Shop mit 235.000 € Umsatz und Conversion-Raten bis 9,7 % – wir wissen also, wie sich Werbe-Euro anfühlen, wenn es die eigenen sind.</p>
+  <p>Für E-Commerce setzen wir auf Google Shopping und Performance Max mit sauberem Produktfeed, Margen-basierten ROAS-Zielen und Suchkampagnen für Marken- und Kategoriebegriffe. Wir betreiben selbst einen Shopify-Shop mit Conversion-Raten bis 9,7 % – wir wissen also, wie sich Werbe-Euro anfühlen, wenn es die eigenen sind.</p>
 
   <h2>Was kostet eine Google Ads Agentur?</h2>
   <table class="tbl">
@@ -329,7 +329,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="amazon-ppc-agentur.html", crumb="Amazon PPC Agentur", image="og-image.jpg",
     title="Amazon PPC Agentur – profitabel skalieren | AIclicks",
-    desc="Amazon PPC Agentur mit eigener 7-stelliger Amazon-Marke: Sponsored Products, Brands &amp; Display mit ACOS-Steuerung und Bid-Automatisierung. Ab 1.490 €/Monat.",
+    desc="Amazon PPC Agentur mit eigener Amazon-Marke: Sponsored Products, Brands &amp; Display mit ACOS-Steuerung und Bid-Automatisierung. Ab 1.490 €/Monat.",
     service_name="Amazon PPC Management (Amazon Advertising)", service_type="Amazon PPC Agentur",
     audience="Amazon-Seller und -Vendoren, Marken auf Amazon, E-Commerce", price="1490", unit="Monat",
     cta_h="Wie profitabel ist dein Amazon-Werbekonto wirklich?",
@@ -337,9 +337,9 @@ PAGES.append(dict(
     body="""
 <section class="sub-hero"><div class="wrap">
   <p class="crumbs"><a href="/">Start</a> › <a href="/#leistungen">Leistungen</a> › Amazon PPC Agentur</p>
-  <h1>Amazon PPC von Leuten,<br>die selbst 7-stellig auf Amazon verkaufen.</h1>
+  <h1>Amazon PPC von Leuten,<br>die selbst auf Amazon verkaufen.</h1>
   <p class="meta">Amazon PPC Agentur · Sponsored Products, Brands &amp; Display</p>
-  <p class="lead">AIclicks ist eine Amazon PPC Agentur mit eigener Amazon-Marke: über 1,9 Mio. $ Umsatz, 74.287 verkaufte Einheiten und acht internationale Marktplätze – gesteuert mit datengetriebener PPC-Automatisierung. Genau dieses System setzen wir für dein Amazon-Werbekonto ein.</p>
+  <p class="lead">AIclicks ist eine Amazon PPC Agentur mit eigener Amazon-Marke auf acht internationalen Marktplätzen – gesteuert mit datengetriebener PPC-Automatisierung. Genau dieses System setzen wir für dein Amazon-Werbekonto ein.</p>
   <div class="cta-row"><a href="/#kontakt" class="btn">Kostenloser PPC-Audit</a><a href="/#ergebnisse" class="btn secondary">Unsere eigenen Zahlen</a></div>
 </div></section>
 
