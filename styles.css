@@ -233,6 +233,7 @@ form.lead-form{display:grid;gap:18px}
 .call-label{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--ink);cursor:pointer}
 .call-label input{width:22px;height:22px;margin-top:2px;flex:none;cursor:pointer}
 .call-label b{color:var(--ink);font-weight:700}
+.call-q2{font-weight:700;font-size:16px;color:var(--ink);margin:0 0 10px}.call-opt{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:var(--ink);cursor:pointer;padding:10px 0;font-weight:400;margin:0}.call-opt input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:#00e0c6;cursor:pointer}.call-opt+.call-opt{border-top:1px solid rgba(255,255,255,.08)}.call-note{font-size:13px;line-height:1.45;color:var(--muted,#96a2b6);margin:8px 0 0}
 .call-phone{margin-top:14px}
 .call-ask{padding:20px 18px;border-radius:12px;border:1px solid rgba(0,224,198,.45);background:var(--paper-2);display:grid;gap:12px}
 .call-q{font-family:var(--display);font-size:20px;line-height:1.25;color:var(--ink);margin:0}

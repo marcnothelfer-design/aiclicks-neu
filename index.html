@@ -968,11 +968,10 @@
         <div class="field"><label for="ff-msg">Welches Produkt? Was sollen wir wissen? (optional)</label><textarea id="ff-msg" name="msg" rows="2" placeholder="z. B. unser Bestseller – ein, zwei Sätze reichen."></textarea></div>
         <label class="consent"><input type="checkbox" required id="ff-consent"><span>Ich frage als Unternehmer (gewerblich oder selbstständig) an, habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
         <div class="call-optin" id="ff-call">
-          <span class="call-badge" aria-hidden="true">⭐ Empfohlen</span>
-          <label class="call-label"><input type="checkbox" id="ff-callok" name="anruf_einwilligung" value="ja"><span><b>Ja, ruft mich kurz an – dann ist mein Video schneller fertig.</b> AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über unsere KI-Mitarbeiterin. Dauert ca. 3 Minuten, jederzeit widerrufbar.</span></label>
+          <p class="call-q2">Wie sollen wir uns bei dir melden? *</p><label class="call-opt"><input type="radio" id="ff-callok" name="kontaktweg" value="Anruf" required><span><b>Kurzer Anruf (ca. 3 Min.) – am schnellsten zu deinem Video</b></span></label><label class="call-opt"><input type="radio" id="ff-mailok" name="kontaktweg" value="E-Mail"><span>Nur per E-Mail</span></label><p class="call-note">Mit „Kurzer Anruf“ erlaubst du AIclicks, dich zu deiner Anfrage und zu passenden Video-Paketen anzurufen, auch über unsere KI-Mitarbeiterin. Jederzeit widerrufbar.</p>
           <div class="field call-phone" id="ff-phone-wrap" hidden><label for="ff-phone">Deine Telefonnummer *</label><input id="ff-phone" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 151 …"></div>
         </div>
-        <p class="fine" id="ff-err" hidden role="alert">Bitte fülle Name, E-Mail und Link aus und bestätige den Datenschutz. Wenn du die Abstimmung per Anruf willst, gib bitte auch deine Telefonnummer an.</p>
+        <p class="fine" id="ff-err" hidden role="alert">Bitte fülle Name, E-Mail und Link aus, wähle, wie wir uns melden sollen, und bestätige den Datenschutz. Für den Anruf brauchen wir deine Telefonnummer.</p>
         <button class="btn lg" type="submit" id="ff-submit">Mein erstes Video für 149 € sichern</button>
         <div id="ff-ok" class="ff-ok" hidden><b>Danke – ist angekommen.</b><span id="ff-ok-txt">Marc meldet sich innerhalb von 24 Stunden mit zwei, drei Fragen zu deinem Produkt. Dein erstes Video bekommst du innerhalb von 48 Stunden danach. Wenn es schneller gehen soll: anrufen oder WhatsApp schreiben.</span></div>
         <div id="ff-ask" class="call-ask" hidden>
@@ -1117,9 +1116,9 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>a.addEventListener('cli
 document.querySelectorAll('a[href*="calendly"]').forEach(a=>a.addEventListener('click',()=>{trackConversion(CONV.form,100);trackFB('Contact',{content_name:'Calendly Click'});}));
 
 /* Lead-Formular: FormSubmit (AJAX) + Einwilligungs-Log (Google Sheet), Fallback mailto */
-const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09', CONSENT_V='v2-2026-12-20';
+const LEADLOG_URL='https://script.google.com/macros/s/AKfycbyjwxxc-5QUw3I2XSeqTucq-YoJf-bJA5WQXAg9uPfnJ2xvHlV6KfVSTXJ0beXYksWxXQ/exec', LEADLOG_TOKEN='ak_4217b273a7fc78856f82ff09', CONSENT_V='v3-2026-12-30';
 const callBox=document.getElementById('ff-callok'), phoneWrap=document.getElementById('ff-phone-wrap'), phoneIn=document.getElementById('ff-phone');
-if(callBox){callBox.addEventListener('change',()=>{phoneWrap.hidden=!callBox.checked;phoneIn.required=callBox.checked;if(callBox.checked)phoneIn.focus();});}
+if(callBox){document.querySelectorAll('#leadform input[name=kontaktweg]').forEach(r=>r.addEventListener('change',()=>{phoneWrap.hidden=!callBox.checked;phoneIn.required=callBox.checked;if(callBox.checked)phoneIn.focus();}));}
 function getIP(){return Promise.race([fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>j.ip||''),new Promise(r=>setTimeout(()=>r(''),1500))]).catch(()=>'');}
 function firmaFromUrl(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}}
 function logLead(data){return getIP().then(ip=>{data.ip=ip;data.token=LEADLOG_TOKEN;data.version=CONSENT_V;
@@ -1142,7 +1141,7 @@ function sendLead(e){
   trackFB('Lead',{content_name:'Erstes Video',value:100,currency:'EUR'});
   const consentOK=!!(callBox&&callBox.checked);
   lastLead={quelle:'Website – Testvideo-Formular (aiclicks.de)',firma:firmaFromUrl(g('url')),name:g('name'),telefon:consentOK?g('telefon'):'',email:g('email'),einwilligung:consentOK,
-    hinweis:consentOK?'Checkbox im Formular aktiv angehakt (nicht vorausgewählt)':'Ohne Anruf-Einwilligung abgeschickt',_honey:g('_honey')};
+    hinweis:consentOK?'Pflichtfrage Kontaktweg: „Kurzer Anruf“ gewählt (nichts vorausgewählt)':'Pflichtfrage Kontaktweg: „Nur per E-Mail“ gewählt',_honey:g('_honey')};
   logLead(Object.assign({},lastLead));
   const fdl=new FormData(f);fdl.append('_autoresponse',autoText(consentOK,false));
   fetch('https://formsubmit.co/ajax/marc@aiclicks.de',{method:'POST',headers:{'Accept':'application/json'},body:fdl})
