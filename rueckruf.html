@@ -78,6 +78,7 @@ const V={
  analyse:{v:'v2mr-2026-12-20',q:'Rückruf-Link (Bestätigungsmail Rechner)',t:'Ja, ruft mich kurz an – dann ist meine Analyse schneller fertig. AIclicks darf mich zu meiner Analyse und zu passenden Video-Paketen anrufen, auch über unsere KI-Mitarbeiterin. Dauert ca. 3 Minuten, jederzeit widerrufbar.'},
  immo:{v:'v2mi-2026-12-20',q:'Rückruf-Link (Bestätigungsmail Immobilien)',sie:1,t:'Ja, rufen Sie mich kurz an – dann ist mein Projektvideo schneller fertig. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über die KI-Mitarbeiterin von AIclicks. Dauert ca. 3 Minuten, jederzeit widerrufbar.'}};
 V.sie=Object.assign({},V.immo,{v:'v2ms-2026-12-20',q:'Rückruf-Link (Bestätigungsmail)',t:'Ja, rufen Sie mich kurz an – dann ist mein Video schneller fertig. AIclicks darf mich dazu und zu passenden Video-Paketen anrufen, auch über die KI-Mitarbeiterin von AIclicks. Dauert ca. 3 Minuten, jederzeit widerrufbar.'});
+V.start=Object.assign({},V[''],{q:'Start-Seite (Rückruf-Knopf)'});
 const c=V[f0]||V[''],$=id=>document.getElementById(id);
 $('rr-txt').textContent=c.t;
 if(c.sie){$('rr-h1').textContent='Kurz anrufen lassen – schneller zum Video.';$('rr-lead').textContent='Ein Anruf von ca. 3 Minuten, dann wissen wir alles, was wir für Ihr Video brauchen.';

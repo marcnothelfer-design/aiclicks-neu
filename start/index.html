@@ -63,6 +63,14 @@
 .st-steps span{color:var(--ink-2)}
 .st-vid{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:20px;background:#000;display:block}
 .st h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px}
+.st-rv{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:15px;color:var(--ink-2);text-decoration:none}
+.st-rv b{color:var(--ink)}
+.st-trust{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.st-trust li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+.st-trust b{display:block;font-size:17px;margin-bottom:4px}
+.st-trust span{color:var(--ink-2)}
+.st-trust a.btn{margin-top:12px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:560px){.st-trust a.btn{width:100%}}
 .st-bar{display:none}
 @media(max-width:700px){.st-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,14,20,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}.st-bar.on{transform:none}.st-bar .btn{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center}footer{padding-bottom:90px}}
 @media(min-width:820px){.st{grid-template-columns:1fr 300px;gap:56px}}
@@ -75,6 +83,7 @@
     <a class="btn lg" id="st-wa" href="https://wa.me/4915129810072?text=Hallo%20Marc%2C%20ich%20m%C3%B6chte%20mein%20erstes%20Werbevideo%20f%C3%BCr%20149%20%E2%82%AC.%20Hier%20ist%20mein%20Produkt%3A%20">Per WhatsApp starten</a>
     <a class="btn sec lg" id="st-mail" href="mailto:marc@aiclicks.de?subject=Mein%20erstes%20Werbevideo&body=Hallo%20Marc%2C%0A%0Aich%20m%C3%B6chte%20mein%20erstes%20Werbevideo%20f%C3%BCr%20149%20%E2%82%AC.%0A%0AMein%20Produkt%20(Link%20oder%20Foto%20im%20Anhang)%3A%20%0A">Lieber per E-Mail</a>
   </div>
+  <a class="st-rv" href="https://search.google.com/local/reviews?placeid=ChIJtVOUBuWod2gR8aQd-ddefxk" target="_blank" rel="noopener"><span class="rv-stars" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google · 7 Rezensionen</a>
 </div></section>
 <section class="tight" style="padding-top:0"><div class="wrap st">
   <div>
@@ -82,11 +91,18 @@
     <ol class="st-steps">
       <li><div><b>Fotos und kurze Infos schicken</b><span>3 bis 5 scharfe Fotos, dein Logo und ein paar Sätze zu deinem Produkt. Gern auch als Sprachnachricht.</span></div></li>
       <li><div><b>Skript als PDF bekommen</b><span>Du liest es in Ruhe durch und gibst es frei, wenn alles passt.</span></div></li>
-      <li><div><b>Rechnung zahlen</b><span>149 € zzgl. USt. für dein erstes Video bis 20 Sekunden, einmal pro Unternehmen. Eine Korrekturrunde ist dabei.</span></div></li>
+      <li><div><b>Rechnung zahlen</b><span>149 € zzgl. USt. für dein erstes Video bis 20 Sekunden, einmal pro Unternehmen. Eine Korrekturrunde ist dabei. Du zahlst erst, wenn dir das Skript gefällt: per PayPal, Karte, Apple Pay oder Überweisung.</span></div></li>
       <li><div><b>Video 48 Stunden später bekommen</b><span>Richtwert ab Freigabe und Zahlungseingang. Mit Sprecher, Musik und Untertiteln. Gefällt es dir nicht, sag innerhalb von 7 Tagen per E-Mail Bescheid und du bekommst dein Geld zurück.</span></div></li>
     </ol>
+    <h2 style="margin-top:44px">Du kennst uns noch nicht?</h2>
+    <ul class="st-trust">
+      <li><b>Hier arbeitet ein Mensch mit Namen und Adresse</b><span>AIclicks ist Marc Nothelfer aus Friedrichshafen am Bodensee. Anschrift und Telefonnummer stehen im <a href="/impressum.html">Impressum</a>, die Kundenvideos mit verlinkten Firmen auf der <a href="/#beispiele">Startseite</a>.</span></li>
+      <li><b>Du zahlst erst, wenn das Skript steht</b><span>Erst kommt das Skript. Die Rechnung kommt danach und lässt sich auch per PayPal zahlen, dort gelten die Käuferschutz-Bedingungen von PayPal. Gefällt dir das fertige Video nicht, bekommst du dein Geld innerhalb von 7 Tagen zurück.</span></li>
+      <li><b>Erst ansehen, dann zahlen</b><span>Für Betriebe mit eigener Website und Impressum bieten wir auf Anfrage an: Du siehst dein fertiges Video zuerst als Vorschau mit Wasserzeichen und zahlst erst, wenn es dir gefällt. Danach bekommst du die Fassung ohne Wasserzeichen.</span><a class="btn secondary" id="st-prev" href="https://wa.me/4915129810072?text=Hallo%20Marc%2C%20ich%20m%C3%B6chte%20mein%20erstes%20Werbevideo%20f%C3%BCr%20149%20%E2%82%AC%20und%20h%C3%A4tte%20gern%20die%20Vorschau-Option.%20Meine%20Website%3A%20">Vorschau-Option anfragen</a></li>
+      <li><b>Lieber kurz telefonieren?</b><span>Hinterlass deine Nummer, wir rufen dich zurück. Das dauert etwa 3 Minuten und kostet nichts.</span><a class="btn secondary" id="st-call" href="/rueckruf.html?f=start">Rückruf anfordern</a></li>
+    </ul>
     <p style="margin-top:26px">Du hast noch Fragen? Schreib sie einfach in den Chat oder per E-Mail an <a href="mailto:marc@aiclicks.de">marc@aiclicks.de</a>.</p>
-    <p class="fine" style="margin-top:14px">Angebot nur für Unternehmer. Es gelten unsere <a href="/agb.html">AGB</a>. Mit dem WhatsApp-Knopf wechselst du zu WhatsApp, dort gelten auch deren Datenschutzregeln. Mehr dazu in der <a href="/datenschutz.html#whatsapp">Datenschutzerklärung</a>.</p>
+    <p class="fine" style="margin-top:14px">Angebot nur für Unternehmer. Es gelten unsere <a href="/agb.html">AGB</a>. Die Vorschau-Option vereinbaren wir im Einzelfall, ohne sie gilt Vorkasse. Mit dem WhatsApp-Knopf wechselst du zu WhatsApp, dort gelten auch deren Datenschutzregeln. Mehr dazu in der <a href="/datenschutz.html#whatsapp">Datenschutzerklärung</a>.</p>
   </div>
   <div>
     <video class="st-vid" controls playsinline preload="none" poster="/media/ref-bosbarber.jpg" src="/media/ref-bosbarber.mp4" aria-label="Kundenvideo für Bos Barber"></video>
@@ -127,6 +143,8 @@
 <script>
 ['st-wa','st-wa2'].forEach(function(i){document.getElementById(i).addEventListener('click',function(){if(window.fbq&&window.__fbqInit)fbq('track','Contact',{content_name:'WhatsApp Start'});});});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){var b=document.getElementById('st-bar');b.classList.toggle('on',!e[0].isIntersecting);b.inert=e[0].isIntersecting;}).observe(document.getElementById('st-wa'));
+document.getElementById('st-prev').addEventListener('click',function(){if(window.fbq&&window.__fbqInit)fbq('track','Contact',{content_name:'WhatsApp Vorschau-Option'});});
+document.getElementById('st-call').addEventListener('click',function(){if(window.fbq&&window.__fbqInit)fbq('track','Contact',{content_name:'Rückruf Start'});});
 document.getElementById('st-mail').addEventListener('click',function(){if(window.fbq&&window.__fbqInit)fbq('track','Contact',{content_name:'Mail Start'});});
 </script>
 </body>
