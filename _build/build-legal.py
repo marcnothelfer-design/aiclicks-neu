@@ -10,7 +10,8 @@ bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)
 
 STAND = "16.12.2026"
 AGB_V = "agb-v1-2026-12-16"
-AVV_V = "avv-v1-2026-12-16"
+AVV_V = "avv-v2-2027-01-02"
+AVV_STAND = "02.01.2027"
 
 def head(title, desc, slug):
     h = bp.HEAD.format(title=title, desc=desc, slug=slug, image="og-image.jpg", schema="")
@@ -126,7 +127,7 @@ AVV_TEXT = '''
 <p>2.2 <b>Datenarten:</b> Namen, Kontaktdaten (E-Mail, Telefon) und Angaben zu Anfragen aus Lead-Formularen der Werbekonten; Bild-, Video- und Tonmaterial, soweit darauf Personen erkennbar sind; Inhalte aus Exposés (z. B. Objektadressen, Ansprechpartner); Zugangs- und Kontodaten für Werbekonten.</p>
 <p>2.3 <b>Betroffene:</b> Kunden, Interessenten und Leads des Auftraggebers; Mitarbeiter und Ansprechpartner des Auftraggebers; auf Material abgebildete Personen.</p>
 <p>2.4 Besondere Kategorien personenbezogener Daten (Art. 9 DSGVO) und Daten über strafrechtliche Verurteilungen sind nicht Gegenstand dieses Vertrags. Der Auftraggeber liefert solche Daten nicht.</p>
-<p>2.5 <b>Datensparsamkeit:</b> Der Auftragnehmer setzt KI-Werkzeuge in erster Linie mit Produktbildern, Visualisierungen und Texten ohne Personenbezug ein. Er gibt Namen, Kontaktdaten und Lead-Listen des Auftraggebers nicht in KI-Bild- oder Videogeneratoren ein. Fotos erkennbarer Personen werden nur nach ausdrücklicher Freigabe des Auftraggebers in KI-Werkzeugen verarbeitet.</p>
+<p>2.5 <b>Datensparsamkeit:</b> Der Auftragnehmer setzt KI-Werkzeuge in erster Linie mit Produktbildern, Visualisierungen und Texten ohne Personenbezug ein. Er gibt Namen, Kontaktdaten und Lead-Listen des Auftraggebers nicht in KI-Bild- oder Videogeneratoren ein. Fotos erkennbarer Personen werden nur nach ausdrücklicher Freigabe des Auftraggebers in KI-Werkzeugen verarbeitet. In den Videogenerator Higgsfield gibt der Auftragnehmer kein Material mit Personenbezug ein, auch keine Fotos oder Videos erkennbarer Personen (Ziffer 4.1).</p>
 
 <h2>3. Weisungen</h2>
 <p>3.1 Der Auftragnehmer verarbeitet die Daten ausschließlich nach dokumentierten Weisungen des Auftraggebers, es sei denn, er ist durch Unionsrecht oder das Recht eines Mitgliedstaats zu einer anderen Verarbeitung verpflichtet. In diesem Fall teilt er dies dem Auftraggeber vorher mit, soweit das Recht dies nicht verbietet.</p>
@@ -134,7 +135,7 @@ AVV_TEXT = '''
 <p>3.3 Hält der Auftragnehmer eine Weisung für rechtswidrig, informiert er den Auftraggeber unverzüglich und darf die Ausführung aussetzen, bis die Weisung bestätigt oder geändert wird.</p>
 
 <h2>4. Pflichten des Auftragnehmers</h2>
-<p>4.1 Der Auftragnehmer verarbeitet die Daten nicht für eigene Zwecke und nutzt sie nicht zum Training eigener oder fremder KI-Modelle. Er gibt sie nur an die in Anlage 2 genannten Unterauftragsverarbeiter weiter.</p>
+<p>4.1 Der Auftragnehmer verarbeitet die Daten nicht für eigene Zwecke und trainiert selbst keine KI-Modelle damit. Bei den Unterauftragsverarbeitern aus Anlage 2 wählt er, soweit der Dienst das anbietet, die Einstellung ohne Nutzung der Daten zum Training von KI-Modellen. Higgsfield behält sich nach seinen Nutzungsbedingungen vor, Eingaben und Ergebnisse zum Training seiner KI-Modelle zu nutzen; dort gibt der Auftragnehmer deshalb kein Material mit Personenbezug ein (Ziffer 2.5). Er gibt Daten nur an die in Anlage 2 genannten Unterauftragsverarbeiter weiter.</p>
 <p>4.2 Er stellt sicher, dass alle zur Verarbeitung befugten Personen zur Vertraulichkeit verpflichtet sind.</p>
 <p>4.3 Er trifft die in Anlage 1 beschriebenen technischen und organisatorischen Maßnahmen (Art. 32 DSGVO) und passt sie dem Stand der Technik an.</p>
 <p>4.4 Er unterstützt den Auftraggeber angemessen bei der Beantwortung von Betroffenenanfragen, bei der Meldung von Datenschutzverletzungen, bei Datenschutz-Folgenabschätzungen und bei Anfragen von Aufsichtsbehörden. Anfragen Betroffener leitet er unverzüglich weiter.</p>
@@ -179,13 +180,13 @@ AVV_TEXT = '''
 <table class="legal-table"><thead><tr><th>Anbieter</th><th>Zweck</th><th>Sitz / Übermittlung</th></tr></thead><tbody>
 <tr><td>Google Ireland Limited (Google Workspace, Drive)</td><td>Ablage und Austausch von Dateien, E-Mail, Tabellen</td><td>Irland (EWR); Mutterkonzern in den USA, DPF/SCC</td></tr>
 <tr><td>OpenAI (API; OpenAI Ireland Limited für Daten aus dem EWR)</td><td>Erzeugung von Bildern aus Produkt- und Objektmaterial</td><td>EWR/USA; Auftragsverarbeitung nach OpenAI-DPA</td></tr>
-<tr><td>Higgsfield Inc.</td><td>Erzeugung von Videoclips aus Bildern</td><td>USA; nur Material ohne Personenbezug bzw. nach Freigabe (Ziffer 2.5)</td></tr>
+<tr><td>Higgsfield Inc., San Francisco</td><td>Erzeugung von Videoclips aus Bildern</td><td>USA; ausschließlich Material ohne Personenbezug, weil der Anbieter Eingaben zum Training seiner KI-Modelle nutzen darf (Ziffern 2.5 und 4.1)</td></tr>
 <tr><td>Eleven Labs Inc. / Eleven Labs Ltd.</td><td>Sprachausgabe (Voiceover); bei KI-Telefonassistent auch Sprachverarbeitung</td><td>USA/EWR; EU-US Data Privacy Framework, ElevenLabs-DPA</td></tr>
 <tr><td>Anthropic PBC</td><td>KI-Assistent für Konzeption, Texte, Programmierung und Dateiverarbeitung</td><td>USA; Anthropic-DPA mit Standardvertragsklauseln</td></tr>
 <tr><td>GitHub, Inc.</td><td>Hosting kundenspezifischer Video-Seiten (nur öffentliche Inhalte)</td><td>USA; EU-US Data Privacy Framework</td></tr>
 </tbody></table>
 <p>Meta, Google (Ads), TikTok und Amazon sind keine Unterauftragsverarbeiter von AIclicks: Der Auftraggeber schließt mit diesen Plattformen seine eigenen Verträge; AIclicks handelt dort mit Zugriff auf die Konten des Auftraggebers.</p>
-'''.replace("{STAND}", STAND)
+'''.replace("{STAND}", AVV_STAND)
 
 AVV_FORM = '''
 <h2 id="annahme">Vertrag annehmen</h2>
@@ -228,7 +229,7 @@ function sendAvv(e){
   return false;
 }
 </script>
-'''.replace("__AVV_V__", AVV_V).replace("__STAND__", STAND)
+'''.replace("__AVV_V__", AVV_V).replace("__STAND__", AVV_STAND)
 
 AVV_PAGE = page("avv.html", "Auftragsverarbeitungsvertrag (AV-Vertrag) – AIclicks",
     "Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO zwischen AIclicks und dem Kunden, mit digitaler Annahme.",
